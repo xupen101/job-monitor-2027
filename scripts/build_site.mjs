@@ -6,6 +6,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -590,19 +591,19 @@ const html = `<!DOCTYPE html>
             '" target="_blank" rel="noopener noreferrer">直达官方公告/网申 ↗</a>' +
             '<button class="btn ' +
             (isApplied ? "btn-success" : "") +
-            '" onclick="markApplied(\'' +
+            '" data-action="apply" data-id="' +
             esc(j.id) +
-            "')\">" +
+            '">' +
             (isApplied ? "✓ 已标记投递" : "标记为已投递") +
             "</button>" +
-            '<button class="btn" onclick="toggleFav(\'' +
+            '<button class="btn" data-action="fav" data-id="' +
             esc(j.id) +
-            "')\">" +
+            '">' +
             (isFav ? "★ 已收藏" : "☆ 收藏") +
             "</button>" +
-            '<button class="btn btn-ghost" onclick="toggleIgnore(\'' +
+            '<button class="btn btn-ghost" data-action="ignore" data-id="' +
             esc(j.id) +
-            "')\">忽略</button>" +
+            '">忽略</button>' +
             "</div></article>"
           );
         })
@@ -631,9 +632,9 @@ const html = `<!DOCTYPE html>
           "<br/><span style='color:#64748b'>" +
           esc(a.orgType || "-") +
           "</span></td>" +
-          "<td><select onchange=\"updateAppStatus(" +
+          '<td><select data-app-status-idx="' +
           idx +
-          ', this.value)">' +
+          '">' +
           ["已投递", "笔试/测评", "面试中", "Offer", "已结束"]
             .map((st) => '<option value="' + st + '" ' + (a.status === st ? "selected" : "") + ">" + st + "</option>")
             .join("") +
@@ -650,9 +651,9 @@ const html = `<!DOCTYPE html>
           esc(a.todo || "") +
           (a.notes ? "<br/><span style='color:#64748b'>" + esc(a.notes) + "</span>" : "") +
           "</td>" +
-          '<td><button class="btn btn-ghost" onclick="deleteApp(' +
+          '<td><button class="btn btn-ghost" data-app-delete-idx="' +
           idx +
-          ')">删除</button></td>' +
+          '">删除</button></td>' +
           "</tr>"
         );
       });
@@ -789,7 +790,7 @@ const html = `<!DOCTYPE html>
             .join(",")
         )
       );
-      const blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const blob = new Blob(["\\ufeff" + lines.join("\\n")], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -812,19 +813,48 @@ const html = `<!DOCTYPE html>
       document.getElementById(id).addEventListener("change", renderJobs);
     });
 
+    document.getElementById("jobList").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const act = btn.dataset.action;
+      if (act === "apply") markApplied(id);
+      else if (act === "fav") toggleFav(id);
+      else if (act === "ignore") toggleIgnore(id);
+    });
+
+    document.getElementById("appsTbody").addEventListener("change", (e) => {
+      const sel = e.target.closest("select[data-app-status-idx]");
+      if (!sel) return;
+      updateAppStatus(Number(sel.dataset.appStatusIdx), sel.value);
+    });
+
+    document.getElementById("appsTbody").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-app-delete-idx]");
+      if (!btn) return;
+      deleteApp(Number(btn.dataset.appDeleteIdx));
+    });
+
     async function boot() {
-      // 线上访问时优先拉取最新 data.json（避免 HTML 缓存）
-      try {
-        if (location.protocol.startsWith("http")) {
-          const r = await fetch("./data.json?t=" + Date.now());
-          if (r.ok) DATA = await r.json();
-        }
-      } catch {}
+      // 先用内嵌数据 0ms 首屏秒开渲染
       initApps();
       renderHeaderAndKpis();
       renderJobs();
       renderApps();
       renderLogs();
+      // 线上访问时再后台静默拉取最新 data.json 刷新
+      try {
+        if (location.protocol.startsWith("http")) {
+          const r = await fetch("./data.json?t=" + Date.now());
+          if (r.ok) {
+            DATA = await r.json();
+            renderHeaderAndKpis();
+            renderJobs();
+            renderApps();
+            renderLogs();
+          }
+        }
+      } catch {}
     }
     boot();
   </script>
@@ -832,5 +862,9 @@ const html = `<!DOCTYPE html>
 </html>
 `;
 
+// 自动校验内联 JS 语法，防止生成带语法错误的页面
+for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+  new vm.Script(m[1], { filename: "docs/index.html" });
+}
 fs.writeFileSync(path.join(DOCS_DIR, "index.html"), html, "utf-8");
-console.log(`Built web dashboard at ${path.join(DOCS_DIR, "index.html")} (${payload.jobs.length} jobs)`);
+console.log(`Built & verified web dashboard at ${path.join(DOCS_DIR, "index.html")} (${payload.jobs.length} jobs)`);
