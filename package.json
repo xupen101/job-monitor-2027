@@ -1,0 +1,12 @@
+{
+  "name": "xph-2027-cloud-job-monitor",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "2027届土木水利/岩土/地下/储能/地质全云端校招监控与每日网页看板（GitHub Actions + GitHub Pages）",
+  "scripts": {
+    "scan": "node scripts/monitor.mjs",
+    "build": "node scripts/build_site.mjs",
+    "run": "node scripts/monitor.mjs && node scripts/build_site.mjs"
+  }
+}

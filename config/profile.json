@@ -1,0 +1,77 @@
+{
+  "version": "2.0",
+  "updated_at": "2026-12-18",
+  "candidate_summary": {
+    "graduation": "2027届硕士（2027年6月毕业）",
+    "major_tags": ["土木水利", "土木工程", "岩土工程", "地下工程", "地质工程", "水文地质", "水利工程"],
+    "english": "CET-4",
+    "core_domains": [
+      "岩土工程与地下洞室",
+      "压缩空气储能/抽水蓄能/新能源储能",
+      "水文地质与地下水渗流/截水帷幕",
+      "边坡稳定性与地质灾害防治",
+      "隧道工程与围岩支护",
+      "工程咨询/可研报告/技术与项目管理"
+    ],
+    "tools": ["FLAC3D", "GMS", "Ansys APDL", "Rocscience Slide", "ArcGIS", "AutoCAD", "MATLAB", "Python", "AI Agent"]
+  },
+  "location_preference": {
+    "mode": "national_all_major_cities",
+    "priority_cities": ["武汉", "湖北"],
+    "tier1_and_new_tier1": [
+      "北京", "上海", "广州", "深圳", "杭州", "南京", "苏州", "成都", "重庆",
+      "长沙", "合肥", "郑州", "西安", "天津", "青岛", "宁波", "无锡", "佛山",
+      "东莞", "济南", "厦门", "福州", "南昌", "昆明", "贵阳", "太原", "沈阳", "大连"
+    ]
+  },
+  "scope_rules": {
+    "allow_short_term_travel": true,
+    "exclude_permanent_construction_site": true,
+    "show_cet6_as_tier_c_with_badge": true,
+    "keep_days_window": 45
+  },
+  "search_queries": {
+    "iguopin_campus": [
+      "岩土",
+      "地下工程",
+      "隧道",
+      "地质",
+      "水文",
+      "水利",
+      "储能",
+      "矿山",
+      "勘察",
+      "边坡",
+      "土木水利",
+      "工程咨询",
+      "安全监测",
+      "数值模拟",
+      "工程管理"
+    ],
+    "ncss_campus": [
+      "岩土",
+      "地下工程",
+      "隧道",
+      "地质工程",
+      "水文地质",
+      "水利",
+      "储能",
+      "矿山",
+      "勘察设计",
+      "边坡",
+      "土木水利",
+      "工程咨询",
+      "地质灾害",
+      "数值模拟",
+      "工程管理"
+    ],
+    "bing_rss": [
+      "2027届 校园招聘 岩土 OR 地下工程 OR 地质工程 硕士",
+      "2027届 校园招聘 压缩空气储能 OR 抽水蓄能 OR 储能 硕士",
+      "2027届 校园招聘 水利 OR 水文地质 OR 地下水 OR 矿山 硕士",
+      "2027届 校园招聘 勘察设计院 OR 地质局 OR 工程咨询 硕士",
+      "2027届 校园招聘 OR 补录 OR 实习转正 武汉 岩土 OR 土木水利 OR 能源",
+      "site:slrsks.cn 2027 OR 2026 招聘 公告"
+    ]
+  }
+}
