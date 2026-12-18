@@ -1,15 +1,16 @@
 {
-  "updatedAtBj": "2026-12-18 21:09:38",
+  "updatedAtBj": "2026-12-18 21:31:21",
   "todayBj": "2026-12-18",
   "stats": {
-    "total": 245,
-    "newToday": 245,
-    "tierA": 63,
-    "tierB": 151,
-    "tierC": 31,
-    "wuhanCount": 5,
-    "urgentCount": 0,
-    "noCet6HardCount": 234
+    "total": 838,
+    "newToday": 593,
+    "tierA": 220,
+    "tierB": 536,
+    "tierC": 82,
+    "wuhanCount": 19,
+    "internCount": 8,
+    "urgentCount": 5,
+    "noCet6HardCount": 797
   },
   "sources": [
     {
@@ -38,12 +39,6 @@
     },
     {
       "source": "国务院国资委央企招聘栏",
-      "status": "ok",
-      "fetched": 23,
-      "errors": []
-    },
-    {
-      "source": "全网官方招聘公告定向抓取（RSS）",
       "status": "ok",
       "fetched": 23,
       "errors": []
