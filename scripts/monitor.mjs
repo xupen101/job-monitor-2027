@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
- * 2027届全云端扩面校招监控引擎（零外部依赖，Node 20+）
- * 数据源：
- *  1. 国聘网官方校招 API (gp-api.iguopin.com)
- *  2. 教育部 24365 国家大学生就业服务平台 (www.ncss.cn)
- *  3. 国务院国资委央企招聘专栏 (www.sasac.gov.cn)
- *  4. Bing RSS 官方公告定向抓取 (www.bing.com)
+ * 2027届全云端扩面校招监控引擎 v3.0（零外部依赖，Node 20+）
+ * 5大官方/高校数据源：
+ *  1. 国聘网官方校招+实习 API (gp-api.iguopin.com，26词×2页)
+ *  2. 教育部 24365 国家大学生就业服务平台 (www.ncss.cn，26词)
+ *  3. 云就业全国高校联盟岗位库与招聘简章 (ncwu.bysjy.com.cn，20词，含校招+实习)
+ *  4. 水利部水利人事招聘考试平台 (www.slrsks.cn，盯紧水利部/长江委2027公开招考)
+ *  5. 国务院国资委央企招聘专栏 (www.sasac.gov.cn)
+ * 推送通道：飞书 / 企业微信 / Server酱 / PushPlus + 自动生成每日 HTML 邮件早报
  */
 
 import fs from "node:fs";
@@ -19,6 +21,7 @@ const PROFILE_PATH = path.join(ROOT, "config", "profile.json");
 const DATA_DIR = path.join(ROOT, "data");
 const JOBS_PATH = path.join(DATA_DIR, "jobs.json");
 const RUN_LOG_PATH = path.join(DATA_DIR, "run_log.json");
+const DIGEST_HTML_PATH = path.join(DATA_DIR, "daily_digest.html");
 
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -26,9 +29,12 @@ const UA =
 function getBeijingNow() {
   const now = new Date();
   const bj = new Date(now.getTime() + 8 * 3600 * 1000);
-  const isoDate = bj.toISOString().slice(0, 10);
-  const isoTime = bj.toISOString().replace("T", " ").slice(0, 19);
-  return { now, bj, isoDate, isoTime };
+  return {
+    now,
+    bj,
+    isoDate: bj.toISOString().slice(0, 10),
+    isoTime: bj.toISOString().replace("T", " ").slice(0, 19),
+  };
 }
 
 function daysBetween(dateStrA, dateStrB) {
@@ -62,205 +68,73 @@ function sleep(ms) {
 }
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
-  const res = await fetch(url, {
+  return fetch(url, {
     ...options,
     headers: { "User-Agent": UA, ...(options.headers || {}) },
     signal: AbortSignal.timeout(timeoutMs),
   });
-  return res;
 }
 
 // ============================================================
-// 规则：排除项、领域匹配、赛道归类、单位性质、风险识别、评分
+// 过滤、分类、评分规则
 // ============================================================
-
 const HARD_EXCLUDE_TITLE = [
-  "博士后",
-  "会计",
-  "出纳",
-  "审计",
-  "法务",
-  "律师",
-  "税务",
-  "财务",
-  "临床",
-  "护理",
-  "护士",
-  "医生",
-  "医师",
-  "药师",
-  "厨师",
-  "保安",
-  "司机",
-  "驾驶员",
-  "保洁",
-  "客服",
-  "主播",
-  "带货",
-  "销售代表",
-  "电话销售",
-  "房产经纪",
-  "房产销售",
-  "俄语",
-  "日语",
-  "法语",
-  "西班牙语",
-  "英语翻译",
-  "平面设计",
-  "美工",
-  "叉车",
-  "焊工",
-  "普工",
-  "操作工",
-  "学前教育",
-  "幼师",
-  "小学教师",
-  "中学教师",
-  "辅导员",
-  "人事专员",
-  "招聘专员",
-  "行政前台",
-  "区域产品经理",
-  "大客户经理",
-  "林业",
-  "园林绿化",
-  "畜牧",
-  "兽医",
-  "农学",
+  "博士后", "会计", "出纳", "审计", "法务", "律师", "税务", "财务",
+  "临床", "护理", "护士", "医生", "医师", "药师", "厨师", "保安",
+  "司机", "驾驶员", "保洁", "客服", "主播", "带货", "销售代表",
+  "电话销售", "房产经纪", "房产销售", "俄语", "日语", "法语",
+  "西班牙语", "英语翻译", "平面设计", "美工", "叉车", "焊工",
+  "普工", "操作工", "学前教育", "幼师", "小学教师", "中学教师",
+  "辅导员", "人事专员", "招聘专员", "行政前台", "区域产品经理",
+  "大客户经理", "林业", "园林绿化", "畜牧", "兽医", "农学",
+  "电商", "新媒体运营", "短视频", "剪辑", "前台", "文员",
+  "销售经理", "业务员", "置业顾问", "保险", "理财顾问",
 ];
 
 const SITE_CONSTRUCTION_EXCLUDE = [
-  "施工员",
-  "劳务员",
-  "材料员",
-  "资料员",
-  "现场施工管理",
-  "工地现场",
-  "常驻工地",
-  "海外施工",
-  "盾构操作",
-  "架子工",
-  "测量工",
+  "施工员", "劳务员", "材料员", "资料员", "现场施工管理", "工地现场",
+  "常驻工地", "海外施工", "盾构操作", "架子工", "测量工",
 ];
 
 const RESEARCH_OR_HQ_EXEMPT = [
-  "研究院",
-  "设计院",
-  "勘测设计",
-  "勘察设计",
-  "技术中心",
-  "研发",
-  "咨询",
-  "科研",
-  "数值模拟",
-  "仿真",
-  "总部",
-  "数字化",
+  "研究院", "设计院", "勘测设计", "勘察设计", "技术中心", "研发",
+  "咨询", "科研", "数值模拟", "仿真", "总部", "数字化",
 ];
 
 const CORE_DOMAIN_KEYWORDS = [
-  "岩土",
-  "地下工程",
-  "地下空间",
-  "地下洞室",
-  "隧道",
-  "地质工程",
-  "工程地质",
-  "水文地质",
-  "地下水",
-  "水文",
-  "水利",
-  "水工",
-  "压气储能",
-  "压缩空气储能",
-  "抽水蓄能",
-  "深地储能",
-  "储能",
-  "新能源",
-  "边坡",
-  "地灾",
-  "地质灾害",
-  "勘察",
-  "勘测",
-  "矿山",
-  "露天矿",
-  "采矿",
-  "帷幕",
-  "数值模拟",
-  "有限元",
-  "flac",
-  "ansys",
-  "gms",
-  "arcgis",
-  "gis",
-  "土木水利",
-  "岩土设计",
-  "基坑",
-  "地基",
-  "安全监测",
-  "工程监测",
-  "工程咨询",
-  "可行性研究",
-  "可研",
-  "生态修复",
-  "水务",
+  "岩土", "地下工程", "地下空间", "地下洞室", "隧道", "地质工程",
+  "工程地质", "水文地质", "地下水", "水文", "水利", "水工",
+  "压气储能", "压缩空气储能", "抽水蓄能", "深地储能", "储能",
+  "新能源", "边坡", "地灾", "地质灾害", "勘察", "勘测", "矿山",
+  "露天矿", "采矿", "帷幕", "数值模拟", "有限元", "flac", "ansys",
+  "gms", "arcgis", "gis", "土木水利", "岩土设计", "基坑", "地基",
+  "安全监测", "工程监测", "工程咨询", "可行性研究", "可研",
+  "生态修复", "水务",
 ];
 
 const SECONDARY_DOMAIN_KEYWORDS = [
-  "土木工程",
-  "土木类",
-  "土木",
-  "结构工程",
-  "桥梁",
-  "道路",
-  "工程管理",
-  "项目管理",
-  "技术管理",
-  "科研管理",
-  "质量管理",
-  "安全管理",
-  "ehs",
-  "管培生",
-  "地质",
-  "测绘",
-  "矿业",
-  "能源",
-  "电力设计",
-  "城投",
-  "交投",
-  "水投",
+  "土木工程", "土木类", "土木", "结构工程", "桥梁", "道路",
+  "工程管理", "项目管理", "技术管理", "科研管理", "质量管理",
+  "安全管理", "ehs", "管培生", "地质", "测绘", "矿业", "能源",
+  "电力设计", "城投", "交投", "水投", "环保", "环境工程",
 ];
 
 function classifyTrack(text) {
   const t = text.toLowerCase();
-  if (/压气储能|压缩空气储能|抽水蓄能|储能|新能源|风电|光伏|氢能|地热/.test(t)) {
-    return "储能/新能源";
-  }
-  if (/岩土|地下工程|地下空间|地下洞室|隧道|基坑|地基|边坡|围岩/.test(t)) {
-    return "岩土/地下/隧道";
-  }
-  if (/水文|地下水|水利|水工|截水|防洪|水务|水资源/.test(t)) {
-    return "水利/水文地质";
-  }
-  if (/矿山|露天矿|采矿|矿业|地质灾害|地灾|地质勘查|勘察|地勘|物探/.test(t)) {
-    return "矿山/地勘/地灾";
-  }
-  if (/监测|数值模拟|有限元|仿真|flac|ansys|arcgis|数字化|软件|cae|gis/.test(t)) {
-    return "仿真/监测/数字化";
-  }
+  if (/压气储能|压缩空气储能|抽水蓄能|储能|新能源|风电|光伏|氢能|地热/.test(t)) return "储能/新能源";
+  if (/岩土|地下工程|地下空间|地下洞室|隧道|基坑|地基|边坡|围岩/.test(t)) return "岩土/地下/隧道";
+  if (/水文|地下水|水利|水工|截水|防洪|水务|水资源/.test(t)) return "水利/水文地质";
+  if (/矿山|露天矿|采矿|矿业|地质灾害|地灾|地质勘查|勘察|地勘|物探|测绘/.test(t)) return "矿山/地勘/地灾";
+  if (/监测|数值模拟|有限元|仿真|flac|ansys|arcgis|数字化|软件|cae|gis/.test(t)) return "仿真/监测/数字化";
   return "工程咨询/技术管理";
 }
 
 function classifyOrgType(company, rawNature = "") {
   const c = `${company} ${rawNature}`;
-  if (/中科院|科学院|研究所|科研院所|事业单位|地质局|水文局|监测总站|中心/.test(c) && !/有限公司|股份/.test(company)) {
+  if (/中科院|科学院|研究所|科研院所|事业单位|地质局|水文局|监测总站|水利部|流域/.test(c) && !/有限公司|股份/.test(company)) {
     return "事业单位/科研院所";
   }
-  if (
-    /中能建|中国能建|电建|中铁|中交|中建|中冶|中煤|国能|国家能源|三峡|华能|大唐|华电|国电投|国核|中广核|中核|中石化|中石油|中海油|南方电网|国家电网|中国黄金|中国有色|国投|招商局|央企/.test(
-      c
-    )
-  ) {
+  if (/中能建|中国能建|电建|中铁|中交|中建|中冶|中煤|国能|国家能源|三峡|华能|大唐|华电|国电投|国核|中广核|中核|中石化|中石油|中海油|南方电网|国家电网|中国黄金|中国有色|国投|招商局|葛洲坝|中航|中材|央企/.test(c)) {
     return "央企/央企院所";
   }
   if (/省|市|城投|交投|水务|水发|水投|建投|能源集团|地质|勘察院|设计院|设计研究|国企|国有/.test(c)) {
@@ -282,25 +156,25 @@ function classifyRegion(city = "") {
   return "全国/多地";
 }
 
-function evaluateJob(raw, profile, todayStr) {
+function evaluateJob(raw, todayStr) {
   const title = cleanText(raw.role);
   const company = cleanText(raw.company);
   const desc = cleanText(raw.description);
   const major = cleanText(raw.major);
   const edu = cleanText(raw.education);
   const city = cleanText(raw.city) || "全国/待确认";
+  if (!title || !company) return null;
+
   const combined = `${company} ${title} ${major} ${desc}`;
   const lower = combined.toLowerCase();
   const titleLower = title.toLowerCase();
 
-  // 1. 截止日期过期检查
   let daysLeft = null;
   if (raw.deadline) {
     daysLeft = daysBetween(todayStr, raw.deadline);
     if (daysLeft !== null && daysLeft < 0) return null;
   }
 
-  // 2. 排除纯博士 / 纯大专 / 明显无关岗位
   if (titleLower.includes("博士后")) return null;
   if (/(^博士$|博士及以上|仅限博士|博士研究生及以上|博士学历)/.test(edu) && !/硕士|本科/.test(edu)) return null;
   if (/博士/.test(title) && !/硕士|硕博|本硕/.test(title + edu)) return null;
@@ -311,42 +185,32 @@ function evaluateJob(raw, profile, todayStr) {
     if (titleLower.includes(bad)) return null;
   }
 
-  // 3. 排除常年工地施工一线岗（研究院/设计院/研发/咨询豁免）
   const isExempt = RESEARCH_OR_HQ_EXEMPT.some((k) => `${company} ${title}`.includes(k));
   if (!isExempt) {
     for (const sbad of SITE_CONSTRUCTION_EXCLUDE) {
-      if (title.includes(sbad) || (desc.includes(sbad) && /常驻项目|长期驻场|住工地/.test(desc))) {
-        return null;
-      }
+      if (title.includes(sbad) || (desc.includes(sbad) && /常驻项目|长期驻场|住工地/.test(desc))) return null;
     }
-    if (/中建|中铁.*局|中交.*局|水电.*局|葛洲坝/.test(company) && /施工|现场|项目经理助理|安全员|测量/.test(title)) {
+    if (/中建|中铁.*局|中交.*局|水电.*局|葛洲坝|一冶/.test(company) && /施工|现场|项目经理助理|安全员|测量|工程技术员/.test(title)) {
       return null;
     }
   }
 
-  // 4. 领域相关性检查
   const coreHits = CORE_DOMAIN_KEYWORDS.filter((k) => lower.includes(k));
   const secHits = SECONDARY_DOMAIN_KEYWORDS.filter((k) => lower.includes(k));
   if (coreHits.length === 0 && secHits.length < 2) return null;
 
-  // 5. 英语（CET-6）与出差/外派识别
-  let englishRisk = "none"; // none | prefer | hard
+  let englishRisk = "none";
   if (/(cet-?6|英语六级|大学英语六级|六级\s*425|通过六级|具备六级)/.test(lower)) {
-    if (/(六级优先|cet-?6优先|六级者优先|英语六级优先)/.test(lower)) {
-      englishRisk = "prefer";
-    } else {
-      englishRisk = "hard";
-    }
+    englishRisk = /(六级优先|cet-?6优先|六级者优先|英语六级优先)/.test(lower) ? "prefer" : "hard";
   }
 
-  let travelRisk = "low"; // low | short_travel | verify_dispatch
+  let travelRisk = "low";
   if (/(全国调配|服从全国分配|长期驻外|常驻海外|常年驻现场)/.test(desc)) {
     travelRisk = "verify_dispatch";
   } else if (/(出差|现场踏勘|野外|阶段性驻|项目服务|轮岗|现场技术服务)/.test(desc)) {
     travelRisk = "short_travel";
   }
 
-  // 6. 打分（0-100）
   let score = 38;
   const reasons = [];
 
@@ -358,16 +222,15 @@ function evaluateJob(raw, profile, todayStr) {
     reasons.push(`泛工科匹配：${secHits.slice(0, 3).join("、")}`);
   }
 
-  // 工具与项目高亮加分
-  const toolHits = ["flac3d", "flac", "gms", "ansys", "slide", "arcgis", "matlab", "python", "数值模拟", "有限元", "渗流", "帷幕", "封堵", "压气储能", "抽水蓄能"].filter(
-    (k) => lower.includes(k)
-  );
+  const toolHits = [
+    "flac3d", "flac", "gms", "ansys", "slide", "arcgis", "matlab", "python",
+    "数值模拟", "有限元", "渗流", "帷幕", "封堵", "压气储能", "抽水蓄能",
+  ].filter((k) => lower.includes(k));
   if (toolHits.length > 0) {
     score += Math.min(12, toolHits.length * 5);
-    reasons.push(`技能/经历高度重合：${toolHits.slice(0, 3).join("、")}`);
+    reasons.push(`技能/经历重合：${toolHits.slice(0, 3).join("、")}`);
   }
 
-  // 学历契合度
   if (/硕士|研究生/.test(edu) || /硕士|研究生/.test(title)) {
     score += 8;
     reasons.push("学历明确匹配硕士");
@@ -375,7 +238,6 @@ function evaluateJob(raw, profile, todayStr) {
     score += 4;
   }
 
-  // 地域加分（全国都看，武汉/湖北优先加分）
   const region = classifyRegion(city);
   if (region === "武汉") {
     score += 10;
@@ -386,17 +248,18 @@ function evaluateJob(raw, profile, todayStr) {
     score += 4;
   }
 
-  // 单位类型加分
   const orgType = classifyOrgType(company, raw.orgNature);
-  if (/设计院|研究院|勘察|勘测|储能|深地|新能源|地质|矿业|水务|咨询/.test(company)) {
+  if (/设计院|研究院|勘察|勘测|储能|深地|新能源|地质|矿业|水务|咨询|水利/.test(company)) {
     score += 6;
   }
 
-  // 风险扣分（但不静默丢弃，让用户看到）
+  const isIntern = Boolean(raw.isIntern) || /实习生|实习岗|寒假实习|春季实习/.test(title);
+  if (isIntern) reasons.push("实习机会（可争取转正/补经历）");
+
   const risks = [];
   if (englishRisk === "hard") {
     score -= 12;
-    risks.push("标注CET-6硬要求（建议核实是否机筛，或走线下宣讲/内推）");
+    risks.push("标注CET-6硬要求（可核实是否机筛，或走线下宣讲/内推）");
   } else if (englishRisk === "prefer") {
     score -= 3;
     risks.push("标注CET-6优先（CET-4仍可投递）");
@@ -405,15 +268,14 @@ function evaluateJob(raw, profile, todayStr) {
     score -= 10;
     risks.push("含外派/调配表述，投递前请核实驻场比例");
   } else if (travelRisk === "short_travel") {
-    risks.push("含短期出差/项目现场服务（非纯工地施工）");
+    risks.push("含短期出差/现场服务（非纯工地施工）");
   }
   if (raw.announcementOnly) {
-    risks.push("集团/汇总公告线索，请点击直达官网核对具体2027子岗位与截止日期");
+    risks.push("汇总/公告线索，请点击直达官网核对具体2027子岗位与截止日期");
   }
 
   score = Math.max(20, Math.min(98, score));
 
-  // 7. 分池（A: 核心主攻 / B: 扩面可投 / C: 冲刺与需核验）
   let tier = "B";
   if (raw.announcementOnly || englishRisk === "hard" || travelRisk === "verify_dispatch") {
     tier = "C";
@@ -426,9 +288,8 @@ function evaluateJob(raw, profile, todayStr) {
   }
 
   const track = classifyTrack(combined);
-  const fingerprint = makeId(
-    `${company.toLowerCase()}|${title.toLowerCase()}|${city.toLowerCase()}|${raw.sourceKey}`
-  );
+  // 跨源去重指纹：公司+岗位+城市
+  const fingerprint = makeId(`${company.toLowerCase()}|${title.toLowerCase()}|${region}`);
 
   return {
     id: fingerprint,
@@ -438,6 +299,7 @@ function evaluateJob(raw, profile, todayStr) {
     score,
     track,
     orgType,
+    isIntern,
     city,
     region,
     education: edu || "本科及以上/详见公告",
@@ -459,7 +321,7 @@ function evaluateJob(raw, profile, todayStr) {
 }
 
 // ============================================================
-// 数据源 1：国聘网官方校园招聘 API
+// 数据源 1：国聘网（校园招聘 API，26词 × 2页）
 // ============================================================
 async function fetchIGuopin(keywords, todayStr) {
   const results = [];
@@ -468,75 +330,78 @@ async function fetchIGuopin(keywords, todayStr) {
   const errors = [];
 
   for (const kw of keywords) {
-    try {
-      const res = await fetchWithTimeout(
-        "https://gp-api.iguopin.com/api/jobs/v1/list",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Origin: "https://www.iguopin.com",
-            Referer: "https://www.iguopin.com/",
+    for (const page of [1, 2]) {
+      try {
+        const res = await fetchWithTimeout(
+          "https://gp-api.iguopin.com/api/jobs/v1/list",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Origin: "https://www.iguopin.com",
+              Referer: "https://www.iguopin.com/",
+            },
+            body: JSON.stringify({
+              page,
+              page_size: 20,
+              keyword: kw,
+              recruitment_type: ["1161T1j6"],
+            }),
           },
-          body: JSON.stringify({
-            page: 1,
-            page_size: 20,
-            keyword: kw,
-            recruitment_type: ["1161T1j6"], // 校园招聘
-          }),
-        },
-        10000
-      );
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      okQueries++;
-      const list = json?.data?.list || [];
-      for (const item of list) {
-        if (!item?.job_id || seenJobIds.has(item.job_id)) continue;
-        seenJobIds.add(item.job_id);
-        const cities = (item.district_list || [])
-          .map((d) => (d.area_cn || "").replace(/^中国-/, "").replace(/-市辖区$/, ""))
-          .filter(Boolean);
-        const salary =
-          item.min_wage && item.max_wage
-            ? `${item.min_wage}-${item.max_wage} ${item.wage_unit_cn || "元/月"}`
-            : "面议/校招定薪";
-        results.push({
-          sourceKey: "iguopin",
-          sourceLabel: "国聘网（央国企官方）",
-          company: item.company_name || item.company_info?.name || "",
-          role: item.job_name || "",
-          city: cities.slice(0, 3).join("、") || "全国",
-          education: item.education_cn || "",
-          major: (item.major_cn || []).join("、"),
-          salary,
-          orgNature: item.company_info?.nature_cn || "",
-          publishDate: (item.refresh_time || item.update_time || item.start_time || todayStr).slice(0, 10),
-          deadline: item.end_time ? item.end_time.slice(0, 10) : "",
-          description: item.contents || "",
-          url: `https://www.iguopin.com/job/detail?id=${item.job_id}`,
-          announcementOnly: false,
-        });
+          10000
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        okQueries++;
+        const list = json?.data?.list || [];
+        for (const item of list) {
+          if (!item?.job_id || seenJobIds.has(item.job_id)) continue;
+          seenJobIds.add(item.job_id);
+          const cities = (item.district_list || [])
+            .map((d) => (d.area_cn || "").replace(/^中国-/, "").replace(/-市辖区$/, ""))
+            .filter(Boolean);
+          const salary =
+            item.min_wage && item.max_wage
+              ? `${item.min_wage}-${item.max_wage} ${item.wage_unit_cn || "元/月"}`
+              : "面议/校招定薪";
+          results.push({
+            sourceKey: "iguopin",
+            sourceLabel: "国聘网（央国企官方）",
+            company: item.company_name || item.company_info?.name || "",
+            role: item.job_name || "",
+            city: cities.slice(0, 3).join("、") || "全国",
+            education: item.education_cn || "",
+            major: (item.major_cn || []).join("、"),
+            salary,
+            orgNature: item.company_info?.nature_cn || "",
+            publishDate: (item.refresh_time || item.update_time || item.start_time || todayStr).slice(0, 10),
+            deadline: item.end_time ? item.end_time.slice(0, 10) : "",
+            description: item.contents || "",
+            url: `https://www.iguopin.com/job/detail?id=${item.job_id}`,
+            isIntern: /实习/.test(item.nature_cn || item.job_name || ""),
+            announcementOnly: false,
+          });
+        }
+        if (list.length < 20) break;
+        await sleep(120);
+      } catch (err) {
+        errors.push(`${kw}#p${page}: ${err.message}`);
+        break;
       }
-      await sleep(180);
-    } catch (err) {
-      errors.push(`${kw}: ${err.message}`);
     }
   }
 
   return {
-    source: "国聘网（校园招聘API）",
+    source: "国聘网（校招API×2页）",
     status: okQueries > 0 ? (errors.length === 0 ? "ok" : "partial") : "failed",
     fetched: results.length,
-    okQueries,
-    totalQueries: keywords.length,
     errors: errors.slice(0, 5),
     items: results,
   };
 }
 
 // ============================================================
-// 数据源 2：国家大学生就业服务平台 24365 (ncss.cn)
+// 数据源 2：教育部 24365 国家大学生就业服务平台 (ncss.cn)
 // ============================================================
 async function fetchNcss(keywords, todayStr, keepDaysWindow) {
   const results = [];
@@ -546,7 +411,7 @@ async function fetchNcss(keywords, todayStr, keepDaysWindow) {
 
   for (const kw of keywords) {
     try {
-      const url = `https://www.ncss.cn/student/jobs/jobslist/ajax/?jobName=${encodeURIComponent(kw)}&limit=20&offset=1`;
+      const url = `https://www.ncss.cn/student/jobs/jobslist/ajax/?jobName=${encodeURIComponent(kw)}&limit=30&offset=1`;
       const res = await fetchWithTimeout(url, { Referer: "https://www.ncss.cn/student/jobs/index.html" }, 10000);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
@@ -575,12 +440,13 @@ async function fetchNcss(keywords, todayStr, keepDaysWindow) {
           orgNature: item.recProperty || "",
           publishDate: pubDate,
           deadline: "",
-          description: `高校就业来源：${item.sourcesNameCh || "教育部24365平台"}；专业要求：${item.major || "详见官网"}；招聘人数：${item.headCount || "若干"}`,
+          description: `高校就业来源：${item.sourcesNameCh || "教育部24365"}；专业要求：${item.major || "详见官网"}；招聘人数：${item.headCount || "若干"}`,
           url: `https://www.ncss.cn/student/jobs/${item.jobId}/detail.html`,
+          isIntern: /实习/.test(item.jobName || ""),
           announcementOnly: false,
         });
       }
-      await sleep(180);
+      await sleep(120);
     } catch (err) {
       errors.push(`${kw}: ${err.message}`);
     }
@@ -590,31 +456,178 @@ async function fetchNcss(keywords, todayStr, keepDaysWindow) {
     source: "国家大学生就业服务平台（24365）",
     status: okQueries > 0 ? (errors.length === 0 ? "ok" : "partial") : "failed",
     fetched: results.length,
-    okQueries,
-    totalQueries: keywords.length,
     errors: errors.slice(0, 5),
     items: results,
   };
 }
 
 // ============================================================
-// 数据源 3：国务院国资委央企招聘栏目 (sasac.gov.cn)
+// 数据源 3：云就业全国高校联盟岗位库 + 校招简章 (ncwu.bysjy.com.cn)
+// ============================================================
+async function fetchBysjy(keywords, todayStr, keepDaysWindow) {
+  const results = [];
+  const seenIds = new Set();
+  let okQueries = 0;
+  const errors = [];
+
+  for (const kw of keywords) {
+    // 3a. 岗位库 (getjobs)
+    try {
+      const u = `https://ncwu.bysjy.com.cn/module/getjobs?keyword=${encodeURIComponent(kw)}&start=0&count=25`;
+      const res = await fetchWithTimeout(u, {}, 9000);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      okQueries++;
+      for (const item of json?.data || []) {
+        if (!item?.publish_id || item.overdue || seenIds.has("j-" + item.publish_id)) continue;
+        seenIds.add("j-" + item.publish_id);
+        const pubDate = (item.publish_time || todayStr).slice(0, 10);
+        const ageDays = daysBetween(pubDate, todayStr);
+        if (ageDays !== null && ageDays > keepDaysWindow) continue;
+        results.push({
+          sourceKey: "bysjy",
+          sourceLabel: "云就业全国高校联盟",
+          company: item.company_name || "",
+          role: item.job_name || "",
+          city: (item.city_name || "全国").replace(/\s+/g, " "),
+          education: item.degree_require || "本科及以上",
+          major: item.about_major || "",
+          salary: item.salary || "面议/详见公告",
+          orgNature: item.company_property || "",
+          publishDate: pubDate,
+          deadline: item.end_time ? item.end_time.slice(0, 10) : "",
+          description: `行业：${item.industry_category || "-"}；规模：${item.scale || "-"}；专业：${item.about_major || "详见公告"}；亮点：${item.keywords || ""}`,
+          url: `https://ncwu.bysjy.com.cn/detail/job?id=${item.publish_id}`,
+          isIntern: String(item.is_practice) === "1" || /实习/.test(item.job_name || ""),
+          announcementOnly: false,
+        });
+      }
+      await sleep(100);
+    } catch (err) {
+      errors.push(`jobs:${kw}: ${err.message}`);
+    }
+
+    // 3b. 校招简章 (getonlines)
+    try {
+      const u2 = `https://ncwu.bysjy.com.cn/module/getonlines?keyword=${encodeURIComponent(kw)}&start=0&count=15`;
+      const res2 = await fetchWithTimeout(u2, {}, 9000);
+      if (!res2.ok) throw new Error(`HTTP ${res2.status}`);
+      const json2 = await res2.json();
+      okQueries++;
+      for (const item of json2?.data || []) {
+        if (!item?.recruitment_id || seenIds.has("o-" + item.recruitment_id)) continue;
+        seenIds.add("o-" + item.recruitment_id);
+        const pubDate = (item.create_time || todayStr).slice(0, 10);
+        const ageDays = daysBetween(pubDate, todayStr);
+        if (ageDays !== null && ageDays > keepDaysWindow) continue;
+        results.push({
+          sourceKey: "bysjy",
+          sourceLabel: "云就业高校招聘简章",
+          company: item.company_name || "",
+          role: item.job_recruitment ? `${item.title}（${item.job_recruitment.slice(0, 40)}）` : item.title || "",
+          city: (item.work_city || "全国").slice(0, 24),
+          education: item.is_above_master_degree === "1" ? "硕士及以上" : "本科及以上",
+          major: item.professionals || "",
+          salary: "详见简章",
+          orgNature: "",
+          publishDate: pubDate,
+          deadline: "",
+          description: `${item.job_recruitment || ""} ${item.content || ""}`,
+          url: `https://ncwu.bysjy.com.cn/detail/online?id=${item.recruitment_id}`,
+          isIntern: /实习/.test((item.recruit_type || "") + (item.title || "")),
+          announcementOnly: false,
+        });
+      }
+      await sleep(100);
+    } catch (err) {
+      errors.push(`onlines:${kw}: ${err.message}`);
+    }
+  }
+
+  return {
+    source: "云就业全国高校联盟（岗位+简章）",
+    status: okQueries > 0 ? (errors.length === 0 ? "ok" : "partial") : "failed",
+    fetched: results.length,
+    errors: errors.slice(0, 5),
+    items: results,
+  };
+}
+
+// ============================================================
+// 数据源 4：水利部水利人事招聘考试平台 (www.slrsks.cn)
+// ============================================================
+async function fetchSlrsks(todayStr) {
+  const results = [];
+  try {
+    const res = await fetchWithTimeout("https://www.slrsks.cn/", {}, 10000);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
+    const seen = new Set();
+    const aMatches = [...html.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+
+    // 提取报名截止日期辅助判断是否已过期
+    const endDateMatch = html.match(/至\s*(202[67])年(\d{1,2})月(\d{1,2})日/);
+    let globalDeadline = "";
+    if (endDateMatch) {
+      globalDeadline = `${endDateMatch[1]}-${String(endDateMatch[2]).padStart(2, "0")}-${String(endDateMatch[3]).padStart(2, "0")}`;
+    }
+
+    for (const m of aMatches) {
+      const href = m[1];
+      const text = cleanText(m[2]);
+      if (!text || text.length < 8) continue;
+      if (!/2027|招聘|公开招聘|补录|招录/.test(text)) continue;
+      if (/报名时间：/.test(text)) continue;
+      const fullUrl = href.startsWith("http") ? href : new URL(href, "https://www.slrsks.cn/").href;
+      const key = `${text}|${fullUrl}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      // 若页面标注的报名截止日期已过期则跳过，等到 2027 第二批/补录开放会自动抓入
+      if (globalDeadline && daysBetween(todayStr, globalDeadline) < 0 && /第一批/.test(text)) {
+        continue;
+      }
+
+      results.push({
+        sourceKey: "slrsks",
+        sourceLabel: "水利部人事招聘平台",
+        company: "水利部直属单位 / 流域科研院所",
+        role: text,
+        city: "全国/武汉(长江委等)",
+        education: "硕士及以上/详见公告",
+        major: "水利工程、土木水利、水文地质、岩土工程",
+        salary: "事业单位编制待遇",
+        orgNature: "事业单位",
+        publishDate: todayStr,
+        deadline: globalDeadline,
+        description: `水利部官方公开招聘公告：${text}（涵盖长江委、水科院、各流域管理机构与科研事业单位）`,
+        url: fullUrl,
+        isIntern: false,
+        announcementOnly: true,
+      });
+    }
+    return { source: "水利部人事招聘考试平台", status: "ok", fetched: results.length, errors: [], items: results };
+  } catch (err) {
+    return { source: "水利部人事招聘考试平台", status: "failed", fetched: 0, errors: [err.message], items: [] };
+  }
+}
+
+// ============================================================
+// 数据源 5：国务院国资委央企招聘栏 (sasac.gov.cn)
 // ============================================================
 async function fetchSasac(todayStr) {
   const results = [];
   try {
     const baseUrl = "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/index.html";
-    const res = await fetchWithTimeout(baseUrl, {}, 10000);
+    const res = await fetchWithTimeout(baseUrl, {}, 8000);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const html = await res.text();
     const re = /<a[^>]+href="([^"]+content\.html)"[^>]*title="([^"]+)"/g;
     let m;
     while ((m = re.exec(html)) !== null) {
-      const relUrl = m[1];
       const title = cleanText(m[2]);
       if (!/2027|校招|校园|应届|毕业生|招聘/.test(title)) continue;
       if (/社会招聘|社招|公务员|博士招聘/.test(title) && !/校招|校园|应届/.test(title)) continue;
-      const fullUrl = new URL(relUrl, baseUrl).href;
       results.push({
         sourceKey: "sasac",
         sourceLabel: "国务院国资委官网",
@@ -627,8 +640,9 @@ async function fetchSasac(todayStr) {
         orgNature: "央企",
         publishDate: todayStr,
         deadline: "",
-        description: `国资委官网央企招聘公告：${title}（请点进官网查看土木水利/岩土/地下/储能/工程管理子岗位）`,
-        url: fullUrl,
+        description: `国资委官网央企招聘公告：${title}`,
+        url: new URL(m[1], baseUrl).href,
+        isIntern: false,
         announcementOnly: true,
       });
     }
@@ -639,105 +653,88 @@ async function fetchSasac(todayStr) {
 }
 
 // ============================================================
-// 数据源 4：Bing RSS 官方招聘公告定向检索
+// 每日 HTML 邮件早报生成 + 手机 Webhook 推送（飞书/企微/Server酱/PushPlus）
 // ============================================================
-async function fetchBingRss(queries, todayStr) {
-  const results = [];
-  const seenLinks = new Set();
-  let okQueries = 0;
-  const errors = [];
+function buildEmailDigestHtml(todayStr, stats, jobs, dashboardUrl) {
+  const topA = jobs.filter((j) => j.tier === "A").slice(0, 12);
+  const newTop = jobs.filter((j) => j.isNewToday && j.tier !== "C").slice(0, 10);
+  const displayList = newTop.length > 0 ? newTop : topA;
+  const rows = displayList
+    .map(
+      (j, i) => `
+      <tr>
+        <td style="padding:8px;border-bottom:1px solid #e2e8f0;">${i + 1}</td>
+        <td style="padding:8px;border-bottom:1px solid #e2e8f0;"><strong>${j.tier}池 (${j.score}分)</strong>${j.isNewToday ? ' <span style="color:#b45309;">[新]</span>' : ""}</td>
+        <td style="padding:8px;border-bottom:1px solid #e2e8f0;"><strong>${j.company}</strong><br/>${j.role}</td>
+        <td style="padding:8px;border-bottom:1px solid #e2e8f0;">${j.city}</td>
+        <td style="padding:8px;border-bottom:1px solid #e2e8f0;">${j.deadline || j.publishDate}</td>
+        <td style="padding:8px;border-bottom:1px solid #e2e8f0;"><a href="${j.url}">直达网申</a></td>
+      </tr>`
+    )
+    .join("");
 
-  for (const q of queries) {
-    try {
-      const url = `https://www.bing.com/search?q=${encodeURIComponent(q)}&format=rss`;
-      const res = await fetchWithTimeout(url, { "Accept-Language": "zh-CN,zh;q=0.9" }, 10000);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const xml = await res.text();
-      okQueries++;
-      const items = xml.split("<item>").slice(1);
-      for (const rawItem of items) {
-        const title = cleanText((rawItem.match(/<title>([\s\S]*?)<\/title>/) || [])[1]);
-        const link = cleanText((rawItem.match(/<link>([\s\S]*?)<\/link>/) || [])[1]);
-        const desc = cleanText((rawItem.match(/<description>([\s\S]*?)<\/description>/) || [])[1]);
-        const pubRaw = cleanText((rawItem.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1]);
-        if (!title || !link || seenLinks.has(link)) continue;
-        // 排除低质量内容农场、培训机构广告、明显非招聘页面
-        if (/知乎|小红书|抖音|bilibili|csdn|百度知道|搜狐|网易新闻|新浪财经|培训|课程|保过/.test(link + title)) {
-          continue;
-        }
-        if (!/招聘|校招|补录|实习|录用|招考|人才引进|宣讲/.test(title + desc)) continue;
-        seenLinks.add(link);
-
-        let pubDate = todayStr;
-        if (pubRaw) {
-          const d = new Date(pubRaw);
-          if (!Number.isNaN(d.getTime())) {
-            pubDate = new Date(d.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
-          }
-        }
-        results.push({
-          sourceKey: "bing_rss",
-          sourceLabel: "全网官方公告线索",
-          company: title.split(/[_\-—|｜：:]/)[0].slice(0, 32) || "招聘公告",
-          role: title.slice(0, 68),
-          city: /武汉/.test(title + desc) ? "武汉" : "全国/详见公告",
-          education: /硕士|研究生/.test(title + desc) ? "硕士及以上" : "详见公告",
-          major: "岩土/地质/水利/储能/工程类",
-          salary: "详见公告",
-          orgNature: "",
-          publishDate: pubDate,
-          deadline: "",
-          description: desc || title,
-          url: link,
-          announcementOnly: true,
-        });
-      }
-      await sleep(250);
-    } catch (err) {
-      errors.push(`${q.slice(0, 24)}: ${err.message}`);
-    }
-  }
-
-  return {
-    source: "全网官方招聘公告定向抓取（RSS）",
-    status: okQueries > 0 ? (errors.length === 0 ? "ok" : "partial") : "failed",
-    fetched: results.length,
-    okQueries,
-    totalQueries: queries.length,
-    errors: errors.slice(0, 5),
-    items: results,
-  };
+  return `
+  <div style="font-family:Microsoft YaHei,Arial,sans-serif;max-width:760px;margin:0 auto;color:#0f172a;">
+    <h2 style="color:#1e3a8a;">2027 届校招云端日报（${todayStr}）</h2>
+    <p>全量在招 <strong>${stats.total}</strong> 岗 ｜ 今日新增 <strong>${stats.newToday}</strong> 岗 ｜ A池核心 <strong>${stats.tierA}</strong> ｜ B池扩面 <strong>${stats.tierB}</strong> ｜ 武汉 <strong>${stats.wuhanCount}</strong> ｜ 无CET-6硬卡 <strong>${stats.noCet6HardCount}</strong></p>
+    <p><a href="${dashboardUrl}" style="display:inline-block;background:#1d4ed8;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;">打开完整交互网页看板 ↗</a></p>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;">
+      <thead>
+        <tr style="background:#f1f5f9;text-align:left;">
+          <th style="padding:8px;">#</th><th style="padding:8px;">层级</th><th style="padding:8px;">单位与岗位</th><th style="padding:8px;">城市</th><th style="padding:8px;">时间</th><th style="padding:8px;">入口</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p style="font-size:12px;color:#64748b;margin-top:16px;">本邮件由 GitHub Actions 云端自动发送，不依赖本地电脑。</p>
+  </div>`;
 }
 
-// ============================================================
-// 可选：Webhook 通知（飞书 / 企业微信，未配置环境变量时跳过）
-// ============================================================
-async function sendOptionalWebhook(summaryText) {
+async function sendOptionalWebhooks(title, textSummary, htmlDigest) {
   const feishu = process.env.FEISHU_WEBHOOK;
   const wecom = process.env.WECOM_WEBHOOK;
+  const serverchan = process.env.SERVERCHAN_KEY;
+  const pushplus = process.env.PUSHPLUS_TOKEN;
+
   if (feishu) {
     try {
       await fetchWithTimeout(feishu, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ msg_type: "text", content: { text: summaryText } }),
+        body: JSON.stringify({ msg_type: "text", content: { text: textSummary } }),
       });
-      console.log("Feishu webhook notified.");
-    } catch (e) {
-      console.warn("Feishu webhook failed:", e.message);
-    }
+      console.log("Feishu notified.");
+    } catch (e) { console.warn("Feishu err:", e.message); }
   }
   if (wecom) {
     try {
       await fetchWithTimeout(wecom, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ msgtype: "markdown", markdown: { content: summaryText } }),
+        body: JSON.stringify({ msgtype: "markdown", markdown: { content: textSummary } }),
       });
-      console.log("WeCom webhook notified.");
-    } catch (e) {
-      console.warn("WeCom webhook failed:", e.message);
-    }
+      console.log("WeCom notified.");
+    } catch (e) { console.warn("WeCom err:", e.message); }
+  }
+  if (serverchan) {
+    try {
+      await fetchWithTimeout(`https://sctapi.ftqq.com/${serverchan}.send`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, desp: textSummary }),
+      });
+      console.log("ServerChan notified.");
+    } catch (e) { console.warn("ServerChan err:", e.message); }
+  }
+  if (pushplus) {
+    try {
+      await fetchWithTimeout("https://www.pushplus.plus/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: pushplus, title, content: htmlDigest, template: "html" }),
+      });
+      console.log("PushPlus notified.");
+    } catch (e) { console.warn("PushPlus err:", e.message); }
   }
 }
 
@@ -748,34 +745,32 @@ async function main() {
   const startMs = Date.now();
   const { isoDate: todayStr, isoTime: nowBj } = getBeijingNow();
   const profile = JSON.parse(fs.readFileSync(PROFILE_PATH, "utf-8"));
+  const keepDays = profile.scope_rules.keep_days_window || 45;
 
-  console.log(`[${nowBj} Asia/Shanghai] Starting broadened 2027 cloud job monitor...`);
+  console.log(`[${nowBj} Asia/Shanghai] Starting v3.0 cloud job monitor...`);
 
-  const [igRes, ncssRes, sasacRes, bingRes] = await Promise.all([
+  const [igRes, ncssRes, bysjyRes, slrsksRes, sasacRes] = await Promise.all([
     fetchIGuopin(profile.search_queries.iguopin_campus, todayStr),
-    fetchNcss(profile.search_queries.ncss_campus, todayStr, profile.scope_rules.keep_days_window || 45),
+    fetchNcss(profile.search_queries.ncss_campus, todayStr, keepDays),
+    fetchBysjy(profile.search_queries.bysjy_campus, todayStr, keepDays),
+    fetchSlrsks(todayStr),
     fetchSasac(todayStr),
-    fetchBingRss(profile.search_queries.bing_rss, todayStr),
   ]);
 
-  const sourceReports = [igRes, ncssRes, sasacRes, bingRes].map(({ items, ...rest }) => rest);
-  const rawItems = [...igRes.items, ...ncssRes.items, ...sasacRes.items, ...bingRes.items];
+  const sourceReports = [igRes, ncssRes, bysjyRes, slrsksRes, sasacRes].map(({ items, ...rest }) => rest);
+  const rawItems = [...igRes.items, ...ncssRes.items, ...bysjyRes.items, ...slrsksRes.items, ...sasacRes.items];
 
-  // 加载历史岗位库（用于去重与识别今日新增）
   let prevMap = new Map();
   if (fs.existsSync(JOBS_PATH)) {
     try {
       const prev = JSON.parse(fs.readFileSync(JOBS_PATH, "utf-8"));
       for (const j of prev.jobs || []) prevMap.set(j.id, j);
-    } catch {
-      prevMap = new Map();
-    }
+    } catch { prevMap = new Map(); }
   }
 
-  // 评估并去重
   const currentMap = new Map();
   for (const raw of rawItems) {
-    const evaluated = evaluateJob(raw, profile, todayStr);
+    const evaluated = evaluateJob(raw, todayStr);
     if (!evaluated) continue;
     const existing = currentMap.get(evaluated.id);
     if (!existing || evaluated.score > existing.score) {
@@ -783,7 +778,6 @@ async function main() {
     }
   }
 
-  // 合并历史未过期岗位，标记 isNewToday
   const merged = [];
   let newTodayCount = 0;
 
@@ -792,15 +786,9 @@ async function main() {
     const firstSeen = old?.firstSeen || todayStr;
     const isNewToday = !old || firstSeen === todayStr;
     if (isNewToday) newTodayCount++;
-    merged.push({
-      ...job,
-      firstSeen,
-      lastSeen: todayStr,
-      isNewToday,
-    });
+    merged.push({ ...job, firstSeen, lastSeen: todayStr, isNewToday });
   }
 
-  // 保留最近 14 天内曾见过且未过期的历史岗位（防止某次接口波动导致岗位闪烁消失）
   for (const [id, old] of prevMap.entries()) {
     if (currentMap.has(id)) continue;
     const daysSinceSeen = daysBetween(old.lastSeen, todayStr);
@@ -813,7 +801,6 @@ async function main() {
     merged.push({ ...old, isNewToday: old.firstSeen === todayStr });
   }
 
-  // 排序：A池 > B池 > C池，然后是否今日新增，再按武汉优先 + 分数降序 + 临近截止优先
   const tierRank = { A: 0, B: 1, C: 2 };
   merged.sort((a, b) => {
     if (tierRank[a.tier] !== tierRank[b.tier]) return tierRank[a.tier] - tierRank[b.tier];
@@ -829,6 +816,7 @@ async function main() {
     tierB: merged.filter((j) => j.tier === "B").length,
     tierC: merged.filter((j) => j.tier === "C").length,
     wuhanCount: merged.filter((j) => j.region === "武汉").length,
+    internCount: merged.filter((j) => j.isIntern).length,
     urgentCount: merged.filter((j) => j.daysLeft !== null && j.daysLeft >= 0 && j.daysLeft <= 3).length,
     noCet6HardCount: merged.filter((j) => j.englishRisk !== "hard").length,
   };
@@ -836,28 +824,13 @@ async function main() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(
     JOBS_PATH,
-    JSON.stringify(
-      {
-        updatedAtBj: nowBj,
-        todayBj: todayStr,
-        stats,
-        sources: sourceReports,
-        jobs: merged,
-      },
-      null,
-      2
-    ),
+    JSON.stringify({ updatedAtBj: nowBj, todayBj: todayStr, stats, sources: sourceReports, jobs: merged }, null, 2),
     "utf-8"
   );
 
-  // 追加云端运行日志（保留最近 30 次）
   let logs = [];
   if (fs.existsSync(RUN_LOG_PATH)) {
-    try {
-      logs = JSON.parse(fs.readFileSync(RUN_LOG_PATH, "utf-8"));
-    } catch {
-      logs = [];
-    }
+    try { logs = JSON.parse(fs.readFileSync(RUN_LOG_PATH, "utf-8")); } catch { logs = []; }
   }
   logs.unshift({
     runAtBj: nowBj,
@@ -868,21 +841,25 @@ async function main() {
   });
   fs.writeFileSync(RUN_LOG_PATH, JSON.stringify(logs.slice(0, 30), null, 2), "utf-8");
 
+  const dashboardUrl = process.env.DASHBOARD_URL || "https://xupen101.github.io/job-monitor-2027/";
+  const digestHtml = buildEmailDigestHtml(todayStr, stats, merged, dashboardUrl);
+  fs.writeFileSync(DIGEST_HTML_PATH, digestHtml, "utf-8");
+
   console.log(`Done in ${((Date.now() - startMs) / 1000).toFixed(1)}s:`, stats);
   for (const s of sourceReports) {
     console.log(`  - ${s.source}: ${s.status} (raw=${s.fetched}${s.errors?.length ? ", err=" + s.errors.length : ""})`);
   }
 
-  if (newTodayCount > 0) {
-    const top5 = merged
-      .filter((j) => j.tier !== "C")
-      .slice(0, 5)
-      .map((j, i) => `${i + 1}. [${j.tier}池|${j.city}] ${j.company} - ${j.role} (${j.score}分)`)
-      .join("\n");
-    const pageUrl = process.env.DASHBOARD_URL || "请打开 GitHub Pages 看板查看完整清单";
-    await sendOptionalWebhook(
-      `【2027校招云端日报 ${todayStr}】\n全量在招 ${stats.total} 岗（今日新增 ${stats.newToday}，A池 ${stats.tierA}，B池 ${stats.tierB}，武汉 ${stats.wuhanCount}）\n\n重点推荐：\n${top5}\n\n网页看板：${pageUrl}`
-    );
+  const top8 = merged
+    .filter((j) => j.tier !== "C")
+    .slice(0, 8)
+    .map((j, i) => `${i + 1}. [${j.tier}池|${j.city}] ${j.company} - ${j.role} (${j.score}分)\n   ${j.url}`)
+    .join("\n");
+  const title = `2027校招云端日报 ${todayStr}（在招${stats.total}｜新增${stats.newToday}）`;
+  const textSummary = `【${title}】\nA池 ${stats.tierA} ｜ B池 ${stats.tierB} ｜ 武汉 ${stats.wuhanCount} ｜ 实习 ${stats.internCount} ｜ 无CET-6硬卡 ${stats.noCet6HardCount}\n\n重点推荐：\n${top8}\n\n完整网页看板：${dashboardUrl}`;
+
+  if (newTodayCount > 0 || process.env.FORCE_NOTIFY === "1") {
+    await sendOptionalWebhooks(title, textSummary, digestHtml);
   }
 }
 

@@ -275,6 +275,7 @@ const html = `<!DOCTYPE html>
     <div class="tabs">
       <button class="tab-btn active" data-tab="jobs">招聘岗位池</button>
       <button class="tab-btn" data-tab="apps">我的投递与停滞提醒</button>
+      <button class="tab-btn" data-tab="portals">重点官网与线索直达</button>
       <button class="tab-btn" data-tab="logs">云端运行日志</button>
     </div>
 
@@ -311,6 +312,19 @@ const html = `<!DOCTYPE html>
           <option value="矿山/地勘/地灾">矿山/地勘/地灾</option>
           <option value="仿真/监测/数字化">仿真/监测/数字化</option>
           <option value="工程咨询/技术管理">工程咨询/技术管理</option>
+        </select>
+        <select id="sourceFilter">
+          <option value="ALL">全部来源</option>
+          <option value="iguopin">国聘网（央国企）</option>
+          <option value="ncss">国家24365平台</option>
+          <option value="bysjy">云就业高校联盟</option>
+          <option value="slrsks">水利部人事平台</option>
+          <option value="sasac">国务院国资委</option>
+        </select>
+        <select id="jobKindFilter">
+          <option value="ALL">全职 + 实习</option>
+          <option value="FULLTIME">仅2027全职校招</option>
+          <option value="INTERN">仅可转正实习</option>
         </select>
         <label class="check-label"><input type="checkbox" id="hideCet6" /> 隐藏CET-6硬要求</label>
         <label class="check-label"><input type="checkbox" id="hideIgnored" checked /> 隐藏已忽略</label>
@@ -357,7 +371,57 @@ const html = `<!DOCTYPE html>
       </div>
     </section>
 
-    <!-- TAB 3: 云端日志 -->
+    <!-- TAB 3: 重点官网与线索直达 -->
+    <section id="panel-portals" class="panel">
+      <div class="job-card" style="margin-bottom:14px;">
+        <div class="job-role" style="margin-bottom:6px;">为什么还要配合看这页？（补齐 20% 自动化爬虫盲区）</div>
+        <div class="job-summary" style="margin:0;">
+          云端爬虫已覆盖国聘网、国家24365、云就业高校联盟、水利部人事平台等 ~80% 公开校招；但<strong>本校宣讲会、央企独立网申系统、腾讯线索表、以及不卡六级/双非的 Boss 直聘直聊岗</strong>有登录墙或反爬。建议<strong>每周花 5 分钟</strong>按下方分组点一遍，做到零遗漏。
+        </div>
+      </div>
+      <div class="job-list" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
+        <div class="job-card">
+          <div class="job-role">一、武汉核心设计院与科研院所</div>
+          <div class="job-actions">
+            <a class="btn" href="https://www.cjwsjy.com.cn/" target="_blank" rel="noopener">长江设计集团 ↗</a>
+            <a class="btn" href="http://www.hubwpdi.com/" target="_blank" rel="noopener">湖北水院 ↗</a>
+            <a class="btn" href="http://www.csepdi.ceec.net.cn/" target="_blank" rel="noopener">中南电力设计院 ↗</a>
+            <a class="btn" href="https://www.crfsdi.com/" target="_blank" rel="noopener">中铁第四勘察设计院 ↗</a>
+            <a class="btn" href="https://www.brdi.com.cn/" target="_blank" rel="noopener">中铁大桥院 ↗</a>
+            <a class="btn" href="https://www.ccshcc.cn/" target="_blank" rel="noopener">中交二公院 ↗</a>
+            <a class="btn" href="http://www.whrsm.cas.cn/" target="_blank" rel="noopener">中科院武汉岩土所 ↗</a>
+            <a class="btn" href="http://www.crsri.cn/" target="_blank" rel="noopener">长江科学院 ↗</a>
+            <a class="btn" href="https://dzj.hubei.gov.cn/" target="_blank" rel="noopener">湖北省地质局 ↗</a>
+          </div>
+        </div>
+        <div class="job-card">
+          <div class="job-role">二、能源、储能、矿业与央企总入口</div>
+          <div class="job-actions">
+            <a class="btn btn-primary" href="https://www.iguopin.com/" target="_blank" rel="noopener">国聘网总平台 ↗</a>
+            <a class="btn" href="https://www.slrsks.cn/" target="_blank" rel="noopener">水利部人事招聘平台 ↗</a>
+            <a class="btn" href="https://zhaopin.chnenergy.com.cn/" target="_blank" rel="noopener">国家能源集团 ↗</a>
+            <a class="btn" href="https://www.powerchina.cn/" target="_blank" rel="noopener">中国电建 ↗</a>
+            <a class="btn" href="https://www.ceec.net.cn/" target="_blank" rel="noopener">中国能建 ↗</a>
+            <a class="btn" href="https://www.ctg.com.cn/" target="_blank" rel="noopener">中国三峡集团 ↗</a>
+            <a class="btn" href="https://www.cgs.gov.cn/" target="_blank" rel="noopener">中国地质调查局 ↗</a>
+            <a class="btn" href="https://www.zijinmining.com/" target="_blank" rel="noopener">紫金矿业 ↗</a>
+          </div>
+        </div>
+        <div class="job-card">
+          <div class="job-role">三、高校就业网、个人线索表与直聊渠道</div>
+          <div class="job-actions">
+            <a class="btn btn-primary" href="https://docs.qq.com/smartsheet/DZkdPVGtGb1ZvaG5R?tab=t00i2h" target="_blank" rel="noopener">你的腾讯校招线索表 ↗</a>
+            <a class="btn" href="https://www.ncss.cn/student/jobs/index.html" target="_blank" rel="noopener">国家24365大学生就业网 ↗</a>
+            <a class="btn" href="https://cug.91wllm.com/" target="_blank" rel="noopener">地大(武汉)就业网 ↗</a>
+            <a class="btn" href="https://ncwu.bysjy.com.cn/" target="_blank" rel="noopener">云就业水利高校联盟 ↗</a>
+            <a class="btn" href="https://www.zhipin.com/" target="_blank" rel="noopener">Boss直聘(民企/科技/咨询直聊) ↗</a>
+            <a class="btn" href="https://www.shixiseng.com/" target="_blank" rel="noopener">实习僧(寒春季转正实习) ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 云端日志 -->
     <section id="panel-logs" class="panel">
       <div class="table-wrap">
         <table>
@@ -482,12 +546,17 @@ const html = `<!DOCTYPE html>
       const tier = document.getElementById("tierFilter").value;
       const region = document.getElementById("regionFilter").value;
       const track = document.getElementById("trackFilter").value;
+      const src = document.getElementById("sourceFilter").value;
+      const jobKind = document.getElementById("jobKindFilter").value;
       const hideCet6 = document.getElementById("hideCet6").checked;
       const hideIgnored = document.getElementById("hideIgnored").checked;
 
       const list = (DATA.jobs || []).filter((j) => {
         if (hideIgnored && userState.ignored[j.id]) return false;
         if (hideCet6 && j.englishRisk === "hard") return false;
+        if (src !== "ALL" && j.sourceKey !== src) return false;
+        if (jobKind === "FULLTIME" && j.isIntern) return false;
+        if (jobKind === "INTERN" && !j.isIntern) return false;
         if (tier === "A" || tier === "B" || tier === "C") {
           if (j.tier !== tier) return false;
         } else if (tier === "AB") {
@@ -808,7 +877,7 @@ const html = `<!DOCTYPE html>
       });
     });
 
-    ["searchInput", "tierFilter", "regionFilter", "trackFilter", "hideCet6", "hideIgnored"].forEach((id) => {
+    ["searchInput", "tierFilter", "regionFilter", "trackFilter", "sourceFilter", "jobKindFilter", "hideCet6", "hideIgnored"].forEach((id) => {
       document.getElementById(id).addEventListener("input", renderJobs);
       document.getElementById(id).addEventListener("change", renderJobs);
     });

@@ -35,8 +35,24 @@ jobs:
         env:
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
           WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
-          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          DASHBOARD_URL: https://xupen101.github.io/job-monitor-2027/
         run: npm run run
+
+      - name: Send daily email digest (optional, enabled when MAIL_USERNAME secret is set)
+        if: ${{ secrets.MAIL_USERNAME != '' && secrets.MAIL_PASSWORD != '' && secrets.MAIL_TO != '' }}
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.MAIL_SERVER || 'smtp.qq.com' }}
+          server_port: ${{ secrets.MAIL_PORT || '465' }}
+          secure: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: "2027校招云端日报（每日自动更新）"
+          to: ${{ secrets.MAIL_TO }}
+          from: "2027校招云端监控 <${{ secrets.MAIL_USERNAME }}>"
+          html_body: file://data/daily_digest.html
 
       - name: Commit updated job data & dashboard
         run: |
