@@ -1,5 +1,5 @@
 {
-  "generatedAtBj": "2026-12-18 21:02:17",
+  "generatedAtBj": "2026-12-18 21:09:38",
   "todayBj": "2026-12-18",
   "profile": {
     "graduation": "2027届硕士（2027年6月毕业）",
@@ -35,7 +35,7 @@
   },
   "stats": {
     "total": 245,
-    "newToday": 225,
+    "newToday": 245,
     "tierA": 63,
     "tierB": 151,
     "tierC": 31,
@@ -62,11 +62,9 @@
     },
     {
       "source": "国务院国资委央企招聘栏",
-      "status": "failed",
-      "fetched": 0,
-      "errors": [
-        "fetch failed"
-      ]
+      "status": "ok",
+      "fetched": 23,
+      "errors": []
     },
     {
       "source": "全网官方招聘公告定向抓取（RSS）",
@@ -7986,6 +7984,51 @@
     }
   ],
   "runLogs": [
+    {
+      "runAtBj": "2026-12-18 21:09:38",
+      "durationSec": 12.9,
+      "rawFetched": 430,
+      "total": 245,
+      "newToday": 245,
+      "tierA": 63,
+      "tierB": 151,
+      "tierC": 31,
+      "wuhanCount": 5,
+      "urgentCount": 0,
+      "noCet6HardCount": 234,
+      "sources": [
+        {
+          "source": "国聘网（校园招聘API）",
+          "status": "ok",
+          "fetched": 196,
+          "okQueries": 15,
+          "totalQueries": 15,
+          "errors": []
+        },
+        {
+          "source": "国家大学生就业服务平台（24365）",
+          "status": "ok",
+          "fetched": 211,
+          "okQueries": 15,
+          "totalQueries": 15,
+          "errors": []
+        },
+        {
+          "source": "国务院国资委央企招聘栏",
+          "status": "ok",
+          "fetched": 23,
+          "errors": []
+        },
+        {
+          "source": "全网官方招聘公告定向抓取（RSS）",
+          "status": "ok",
+          "fetched": 0,
+          "okQueries": 6,
+          "totalQueries": 6,
+          "errors": []
+        }
+      ]
+    },
     {
       "runAtBj": "2026-12-18 21:02:17",
       "durationSec": 14.6,
