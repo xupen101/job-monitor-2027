@@ -1,9 +1,9 @@
 {
-  "updatedAtBj": "2026-12-18 21:43:08",
+  "updatedAtBj": "2026-12-18 21:45:55",
   "todayBj": "2026-12-18",
   "stats": {
     "total": 838,
-    "newToday": 593,
+    "newToday": 573,
     "tierA": 220,
     "tierB": 536,
     "tierC": 82,
@@ -39,9 +39,11 @@
     },
     {
       "source": "国务院国资委央企招聘栏",
-      "status": "ok",
-      "fetched": 23,
-      "errors": []
+      "status": "failed",
+      "fetched": 0,
+      "errors": [
+        "fetch failed"
+      ]
     }
   ],
   "jobs": [

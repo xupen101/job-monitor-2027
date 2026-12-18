@@ -1,5 +1,53 @@
 [
   {
+    "runAtBj": "2026-12-18 21:45:55",
+    "durationSec": 41.3,
+    "rawFetched": 1020,
+    "total": 838,
+    "newToday": 573,
+    "tierA": 220,
+    "tierB": 536,
+    "tierC": 82,
+    "wuhanCount": 19,
+    "internCount": 8,
+    "urgentCount": 5,
+    "noCet6HardCount": 797,
+    "sources": [
+      {
+        "source": "国聘网（校招API×2页）",
+        "status": "ok",
+        "fetched": 580,
+        "errors": []
+      },
+      {
+        "source": "国家大学生就业服务平台（24365）",
+        "status": "ok",
+        "fetched": 367,
+        "errors": []
+      },
+      {
+        "source": "云就业全国高校联盟（岗位+简章）",
+        "status": "ok",
+        "fetched": 73,
+        "errors": []
+      },
+      {
+        "source": "水利部人事招聘考试平台",
+        "status": "ok",
+        "fetched": 0,
+        "errors": []
+      },
+      {
+        "source": "国务院国资委央企招聘栏",
+        "status": "failed",
+        "fetched": 0,
+        "errors": [
+          "fetch failed"
+        ]
+      }
+    ]
+  },
+  {
     "runAtBj": "2026-12-18 21:43:08",
     "durationSec": 37.6,
     "rawFetched": 1043,
