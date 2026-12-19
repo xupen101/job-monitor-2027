@@ -1,5 +1,5 @@
 {
-  "generatedAtBj": "2026-12-19 15:43:28",
+  "generatedAtBj": "2026-12-19 15:46:45",
   "todayBj": "2026-12-19",
   "profile": {
     "graduation": "2027届硕士（2027年6月毕业）",
@@ -30954,6 +30954,58 @@
     }
   ],
   "runLogs": [
+    {
+      "runAtBj": "2026-12-19 15:46:45",
+      "durationSec": 33,
+      "rawFetched": 1038,
+      "total": 940,
+      "newToday": 120,
+      "tierA": 214,
+      "tierB": 644,
+      "tierC": 82,
+      "wuhanCount": 19,
+      "internCount": 7,
+      "urgentCount": 4,
+      "noCet6HardCount": 899,
+      "sources": [
+        {
+          "source": "国聘网（校招API×2页）",
+          "status": "ok",
+          "fetched": 579,
+          "errors": []
+        },
+        {
+          "source": "国家大学生就业服务平台（24365）",
+          "status": "ok",
+          "fetched": 363,
+          "errors": []
+        },
+        {
+          "source": "云就业全国高校联盟（岗位+简章）",
+          "status": "ok",
+          "fetched": 73,
+          "errors": []
+        },
+        {
+          "source": "水利部人事招聘考试平台",
+          "status": "ok",
+          "fetched": 0,
+          "errors": []
+        },
+        {
+          "source": "国务院国资委央企招聘栏",
+          "status": "ok",
+          "fetched": 23,
+          "errors": []
+        },
+        {
+          "source": "湖北省人事考试网（考公/事业编）",
+          "status": "ok",
+          "fetched": 6,
+          "errors": []
+        }
+      ]
+    },
     {
       "runAtBj": "2026-12-19 15:43:28",
       "durationSec": 35.5,
