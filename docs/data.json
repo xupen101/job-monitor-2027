@@ -1,5 +1,5 @@
 {
-  "generatedAtBj": "2026-12-19 14:31:03",
+  "generatedAtBj": "2026-12-19 14:54:43",
   "todayBj": "2026-12-19",
   "profile": {
     "graduation": "2027届硕士（2027年6月毕业）",
@@ -59,9 +59,12 @@
     },
     {
       "source": "云就业全国高校联盟（岗位+简章）",
-      "status": "ok",
-      "fetched": 73,
-      "errors": []
+      "status": "partial",
+      "fetched": 71,
+      "errors": [
+        "jobs:岩土: fetch failed",
+        "onlines:岩土: fetch failed"
+      ]
     },
     {
       "source": "水利部人事招聘考试平台",
@@ -77,9 +80,11 @@
     },
     {
       "source": "湖北省人事考试网（考公/事业编）",
-      "status": "ok",
-      "fetched": 6,
-      "errors": []
+      "status": "failed",
+      "fetched": 0,
+      "errors": [
+        "fetch failed"
+      ]
     }
   ],
   "examNotices": [
@@ -126,7 +131,6 @@
       "checkedAt": "2026-12-19"
     }
   ],
-  "examNotices": [],
   "jobs": [
     {
       "id": "288f85570b58eb",
@@ -30955,6 +30959,63 @@
     }
   ],
   "runLogs": [
+    {
+      "runAtBj": "2026-12-19 14:54:43",
+      "durationSec": 39.3,
+      "rawFetched": 1036,
+      "total": 940,
+      "newToday": 120,
+      "tierA": 214,
+      "tierB": 644,
+      "tierC": 82,
+      "wuhanCount": 19,
+      "internCount": 7,
+      "urgentCount": 4,
+      "noCet6HardCount": 899,
+      "sources": [
+        {
+          "source": "国聘网（校招API×2页）",
+          "status": "ok",
+          "fetched": 579,
+          "errors": []
+        },
+        {
+          "source": "国家大学生就业服务平台（24365）",
+          "status": "ok",
+          "fetched": 363,
+          "errors": []
+        },
+        {
+          "source": "云就业全国高校联盟（岗位+简章）",
+          "status": "partial",
+          "fetched": 71,
+          "errors": [
+            "jobs:岩土: fetch failed",
+            "onlines:岩土: fetch failed"
+          ]
+        },
+        {
+          "source": "水利部人事招聘考试平台",
+          "status": "ok",
+          "fetched": 0,
+          "errors": []
+        },
+        {
+          "source": "国务院国资委央企招聘栏",
+          "status": "ok",
+          "fetched": 23,
+          "errors": []
+        },
+        {
+          "source": "湖北省人事考试网（考公/事业编）",
+          "status": "failed",
+          "fetched": 0,
+          "errors": [
+            "fetch failed"
+          ]
+        }
+      ]
+    },
     {
       "runAtBj": "2026-12-19 14:31:03",
       "durationSec": 38.6,
