@@ -1,5 +1,5 @@
 {
-  "updatedAtBj": "2026-12-19 15:07:54",
+  "updatedAtBj": "2026-12-19 15:43:28",
   "todayBj": "2026-12-19",
   "stats": {
     "total": 940,
@@ -27,15 +27,9 @@
     },
     {
       "source": "云就业全国高校联盟（岗位+简章）",
-      "status": "partial",
-      "fetched": 71,
-      "errors": [
-        "jobs:岩土: fetch failed",
-        "onlines:岩土: fetch failed",
-        "jobs:地下: fetch failed",
-        "onlines:地下: fetch failed",
-        "jobs:隧道: fetch failed"
-      ]
+      "status": "ok",
+      "fetched": 73,
+      "errors": []
     },
     {
       "source": "水利部人事招聘考试平台",
@@ -51,11 +45,9 @@
     },
     {
       "source": "湖北省人事考试网（考公/事业编）",
-      "status": "failed",
-      "fetched": 0,
-      "errors": [
-        "fetch failed"
-      ]
+      "status": "ok",
+      "fetched": 6,
+      "errors": []
     }
   ],
   "examNotices": [
