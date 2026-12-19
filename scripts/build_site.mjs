@@ -209,6 +209,23 @@ const html = `<!DOCTYPE html>
     .task-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
     .task-card.done .task-title { text-decoration: line-through; color: #475569; }
     .task-detail { font-size: 13px; color: #475569; }
+    .task-resource { margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
+    .task-mat { font-size: 12.5px; color: #065f46; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 5px 9px; border-radius: 7px; }
+    .task-course-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 5px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      width: fit-content;
+    }
+    .task-course-link:hover { background: #dbeafe; }
     .notice-banner {
       background: #fffbeb;
       border: 1px solid #fde68a;
@@ -711,7 +728,22 @@ const html = `<!DOCTYPE html>
               "</div>" +
               '<div class="task-detail">' +
               esc(t.detail) +
-              "</div></div></div>"
+              "</div>" +
+              (t.course || t.materials
+                ? '<div class="task-resource">' +
+                  (t.course
+                    ? '<a class="task-course-link" href="' +
+                      esc(t.course.url) +
+                      '" target="_blank" rel="noopener noreferrer">▶ 今日网课：' +
+                      esc(t.course.name) +
+                      " ↗</a>"
+                    : "") +
+                  (t.materials
+                    ? '<div class="task-mat">📚 <strong>需要资料：</strong>' + esc(t.materials) + "</div>"
+                    : "") +
+                  "</div>"
+                : "") +
+              "</div></div>"
             );
           })
           .join("") || '<div class="empty">今日暂无预设任务</div>';
@@ -986,6 +1018,7 @@ const html = `<!DOCTYPE html>
     }
 
     document.getElementById("planTaskList").addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
       const card = e.target.closest(".task-card[data-plan-task]");
       if (card) togglePlanTask(card.dataset.planTask);
     });

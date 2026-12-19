@@ -717,9 +717,11 @@ function buildEmailDigestHtml(todayStr, stats, jobs, examNotices, todayPlan, das
       ${(todayPlan.tasks || [])
         .map(
           (t) => `
-          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;padding:8px 10px;margin-bottom:6px;">
+          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;padding:9px 11px;margin-bottom:7px;">
             <div style="font-size:13px;font-weight:700;color:#0f172a;">[${t.cat}] ${t.time} · ${t.title}</div>
-            <div style="font-size:12px;color:#475569;margin-top:2px;">${t.detail}</div>
+            ${t.course ? `<div style="font-size:12px;margin-top:4px;">📺 <strong>今日网课：</strong><a href="${t.course.url}" style="color:#1d4ed8;font-weight:600;">${t.course.name} ↗</a></div>` : ""}
+            ${t.materials ? `<div style="font-size:12px;color:#047857;margin-top:3px;">📚 <strong>配套资料：</strong>${t.materials}</div>` : ""}
+            <div style="font-size:12px;color:#475569;margin-top:3px;">📝 ${t.detail}</div>
           </div>`
         )
         .join("")}
