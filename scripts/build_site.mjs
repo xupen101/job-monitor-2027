@@ -407,6 +407,7 @@ const html = `<!DOCTYPE html>
           <option value="INTERN">仅可转正实习</option>
         </select>
         <label class="check-label"><input type="checkbox" id="hideCet6" checked /> 默认隐藏CET-6硬要求</label>
+        <label class="check-label"><input type="checkbox" id="hideApplied" checked /> 隐藏已投递</label>
         <label class="check-label"><input type="checkbox" id="hideIgnored" checked /> 隐藏已忽略</label>
       </div>
       <div class="result-bar">
@@ -579,9 +580,29 @@ const html = `<!DOCTYPE html>
       }).length;
     }
 
+    function normKey(company, role) {
+      return (String(company || "").trim() + "|" + String(role || "").trim()).toLowerCase();
+    }
+
+    function isJobApplied(job) {
+      if (userState.applied[job.id]) return true;
+      const k = normKey(job.company, job.role);
+      return (userApps || []).some((a) => normKey(a.company, a.role) === k);
+    }
+
     function initApps() {
-      const saved = loadJson(LS_APPS_KEY, null);
-      userApps = Array.isArray(saved) && saved.length > 0 ? saved : (DATA.applications || []).map((x) => ({ ...x }));
+      const saved = loadJson(LS_APPS_KEY, []);
+      const base = (DATA.applications || []).map((x) => ({ ...x }));
+      const merged = [];
+      const seen = new Set();
+      for (const item of [...(Array.isArray(saved) ? saved : []), ...base]) {
+        const k = normKey(item.company, item.role);
+        if (seen.has(k)) continue;
+        seen.add(k);
+        merged.push(item);
+      }
+      userApps = merged;
+      saveJson(LS_APPS_KEY, userApps);
     }
 
     function computeStaleCount() {
@@ -737,10 +758,12 @@ const html = `<!DOCTYPE html>
       const src = document.getElementById("sourceFilter").value;
       const jobKind = document.getElementById("jobKindFilter").value;
       const hideCet6 = document.getElementById("hideCet6").checked;
+      const hideApplied = document.getElementById("hideApplied").checked;
       const hideIgnored = document.getElementById("hideIgnored").checked;
 
       const list = (DATA.jobs || []).filter((j) => {
         if (hideIgnored && userState.ignored[j.id]) return false;
+        if (hideApplied && isJobApplied(j)) return false;
         if (hideCet6 && j.englishRisk === "hard") return false;
         if (src !== "ALL" && j.sourceKey !== src) return false;
         if (jobKind === "FULLTIME" && j.isIntern) return false;
@@ -773,7 +796,7 @@ const html = `<!DOCTYPE html>
         .slice(0, 120)
         .map((j) => {
           const isFav = !!userState.fav[j.id];
-          const isApplied = !!userState.applied[j.id];
+          const isApplied = isJobApplied(j);
           const tierClass = j.tier === "A" ? "badge-a" : j.tier === "B" ? "badge-b" : "badge-c";
           const tierText = j.tier === "A" ? "A池·主攻" : j.tier === "B" ? "B池·扩面" : "C池·核验";
           const urgentBadge = j.daysLeft !== null && j.daysLeft >= 0 && j.daysLeft <= 3 ? '<span class="badge badge-urgent">剩 ' + j.daysLeft + " 天</span>" : "";
@@ -999,9 +1022,18 @@ const html = `<!DOCTYPE html>
     document.getElementById("appsTbody").addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-app-delete-idx]");
       if (!btn || !confirm("确定删除？")) return;
-      userApps.splice(Number(btn.dataset.appDeleteIdx), 1);
+      const removed = userApps.splice(Number(btn.dataset.appDeleteIdx), 1)[0];
+      if (removed) {
+        for (const j of DATA.jobs || []) {
+          if (normKey(j.company, j.role) === normKey(removed.company, removed.role)) {
+            delete userState.applied[j.id];
+          }
+        }
+        saveJson(LS_STATE_KEY, userState);
+      }
       saveJson(LS_APPS_KEY, userApps);
       renderHeaderAndKpis();
+      renderJobs();
       renderApps();
     });
     document.getElementById("addAppBtn").addEventListener("click", () => {
@@ -1054,7 +1086,7 @@ const html = `<!DOCTYPE html>
         document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
       });
     });
-    ["searchInput", "tierFilter", "regionFilter", "trackFilter", "sourceFilter", "jobKindFilter", "hideCet6", "hideIgnored"].forEach((id) => {
+    ["searchInput", "tierFilter", "regionFilter", "trackFilter", "sourceFilter", "jobKindFilter", "hideCet6", "hideApplied", "hideIgnored"].forEach((id) => {
       document.getElementById(id).addEventListener("input", renderJobs);
       document.getElementById(id).addEventListener("change", renderJobs);
     });
@@ -1073,6 +1105,7 @@ const html = `<!DOCTYPE html>
           const r = await fetch("./data.json?t=" + Date.now());
           if (r.ok) {
             DATA = await r.json();
+            initApps();
             renderHeaderAndKpis();
             renderDailyPlan();
             renderExamGuide();
