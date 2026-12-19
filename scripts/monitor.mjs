@@ -690,6 +690,42 @@ async function fetchHubeiExam(todayStr) {
 }
 
 // ============================================================
+// 数据源 7：中国烟草人才招聘平台（盯紧 2027 湖北中烟 + 湖北省烟草专卖局）
+// ============================================================
+async function fetchChinaTobacco(todayStr) {
+  const notices = [];
+  const baseUrl = "http://www.tobacco.gov.cn/gjyc/zpxx/list.shtml";
+  try {
+    const res = await fetchWithTimeout(baseUrl, {}, 10000);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
+    const seen = new Set();
+    const re = /<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      const title = cleanText(m[2]);
+      if (title.length < 8) continue;
+      if (!/2027/.test(title)) continue;
+      if (!/招聘|招录|公告|补录/.test(title)) continue;
+      if (/拟录用|公示/.test(title) && !/招聘公告/.test(title)) continue;
+      const url = m[1].startsWith("http") ? m[1] : new URL(m[1], baseUrl).href;
+      if (seen.has(title)) continue;
+      seen.add(title);
+      notices.push({
+        id: makeId("tobacco|" + title),
+        title: (/湖北/.test(title) ? "🔥【湖北烟草】" : "【中国烟草】") + title,
+        url,
+        source: "中国烟草人才招聘平台",
+        checkedAt: todayStr,
+      });
+    }
+    return { source: "中国烟草人才招聘平台（湖北中烟/省局）", status: "ok", fetched: notices.length, errors: [], notices };
+  } catch (err) {
+    return { source: "中国烟草人才招聘平台（湖北中烟/省局）", status: "failed", fetched: 0, errors: [err.message], notices: [] };
+  }
+}
+
+// ============================================================
 // 按当前北京时间抽取今日详细行动计划
 // ============================================================
 function pickTodayPlan(planConfig, todayStr) {
@@ -709,6 +745,23 @@ function pickTodayPlan(planConfig, todayStr) {
 // 每日 HTML 邮件早报生成 + 手机 Webhook 推送（顶部放今日详细计划！）
 // ============================================================
 function buildEmailDigestHtml(todayStr, stats, jobs, examNotices, todayPlan, dashboardUrl) {
+  const inTobaccoWindow = todayStr >= "2027-01-05" && todayStr <= "2027-01-25";
+  const inHubeiProvWindow = todayStr >= "2027-01-12" && todayStr <= "2027-02-05";
+  const urgentAlerts = [];
+  if (inTobaccoWindow) {
+    urgentAlerts.push(
+      `🚨 <strong>【今日必盯 · 湖北烟草 2027 黄金报名窗口】</strong>往年湖北中烟(1月9-18日)与湖北省烟草局(1月13-19日)仅开放 6-7 天！请今天花 30 秒瞄一眼：<a href="http://www.tobacco.gov.cn/gjyc/zpxx/list.shtml" style="color:#b91c1c;font-weight:700;">中国烟草人才招聘平台 ↗</a> ｜ <a href="http://hbgy.tobacco.com.cn/" style="color:#b91c1c;">湖北中烟 ↗</a> ｜ <a href="https://hb.tobacco.gov.cn/portal-web/" style="color:#b91c1c;">湖北烟草局 ↗</a>`
+    );
+  }
+  if (inHubeiProvWindow) {
+    urgentAlerts.push(
+      `🚨 <strong>【今日必盯 · 2027 湖北省考公告窗口】</strong>请顺手点开 <a href="https://rst.hubei.gov.cn/hbrsksw/" style="color:#b91c1c;font-weight:700;">湖北省人事考试网 ↗</a>，公告一出立刻把职位表发给 Antigravity 10 秒筛出武汉 0859 岗！`
+    );
+  }
+  const urgentHtml = urgentAlerts.length
+    ? `<div style="background:#fef2f2;border:2px solid #ef4444;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13px;color:#991b1b;">${urgentAlerts.join("<br/><br/>")}</div>`
+    : "";
+
   const planHtml = todayPlan
     ? `
     <div style="background:#eff6ff;border:1px solid #bfdbfe;border-left:4px solid #1d4ed8;border-radius:8px;padding:12px 14px;margin:12px 0;">
@@ -764,6 +817,7 @@ function buildEmailDigestHtml(todayStr, stats, jobs, examNotices, todayPlan, das
     <h2 style="color:#1e3a8a;margin-bottom:6px;">2027 毕业破局每日早报（${todayStr}）</h2>
     <p style="font-size:13px;color:#334155;margin-top:0;">武汉本地 <strong>${stats.wuhanCount}</strong> 岗 ｜ 全量在招 <strong>${stats.total}</strong> 岗（A池 ${stats.tierA} / 无CET-6硬卡 ${stats.noCet6HardCount}）</p>
     <p><a href="${dashboardUrl}" style="display:inline-block;background:#1d4ed8;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;">📱 打开手机端打卡与求职中控台 ↗</a></p>
+    ${urgentHtml}
     ${planHtml}
     ${examHtml}
     <h3 style="color:#0f172a;font-size:15px;margin:14px 0 6px;">💼 武汉优先 & A 池重点岗位精选</h3>
@@ -838,18 +892,19 @@ async function main() {
 
   console.log(`[${nowBj} Asia/Shanghai] Starting v3.0 cloud job monitor...`);
 
-  const [igRes, ncssRes, bysjyRes, slrsksRes, sasacRes, hbExamRes] = await Promise.all([
+  const [igRes, ncssRes, bysjyRes, slrsksRes, sasacRes, hbExamRes, tobaccoRes] = await Promise.all([
     fetchIGuopin(profile.search_queries.iguopin_campus, todayStr),
     fetchNcss(profile.search_queries.ncss_campus, todayStr, keepDays),
     fetchBysjy(profile.search_queries.bysjy_campus, todayStr, keepDays),
     fetchSlrsks(todayStr),
     fetchSasac(todayStr),
     fetchHubeiExam(todayStr),
+    fetchChinaTobacco(todayStr),
   ]);
 
-  const sourceReports = [igRes, ncssRes, bysjyRes, slrsksRes, sasacRes, hbExamRes].map(({ items, notices, ...rest }) => rest);
+  const sourceReports = [igRes, ncssRes, bysjyRes, slrsksRes, sasacRes, hbExamRes, tobaccoRes].map(({ items, notices, ...rest }) => rest);
   const rawItems = [...igRes.items, ...ncssRes.items, ...bysjyRes.items, ...slrsksRes.items, ...sasacRes.items];
-  let examNotices = hbExamRes.notices || [];
+  let examNotices = [...(tobaccoRes.notices || []), ...(hbExamRes.notices || [])];
 
   let prevMap = new Map();
   let prevExamNotices = [];

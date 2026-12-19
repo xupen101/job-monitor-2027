@@ -422,6 +422,9 @@
           <div class="job-actions">
             <a class="btn btn-primary" href="https://rst.hubei.gov.cn/hbrsksw/" target="_blank" rel="noopener">湖北省人事考试网 ↗</a>
             <a class="btn btn-primary" href="http://www.whptc.org/" target="_blank" rel="noopener">武汉人事考试院 ↗</a>
+            <a class="btn btn-primary" href="http://www.tobacco.gov.cn/gjyc/zpxx/list.shtml" target="_blank" rel="noopener">中国烟草人才招聘平台 ↗</a>
+            <a class="btn" href="http://hbgy.tobacco.com.cn/" target="_blank" rel="noopener">湖北中烟官网 ↗</a>
+            <a class="btn" href="https://hb.tobacco.gov.cn/portal-web/" target="_blank" rel="noopener">湖北省烟草专卖局 ↗</a>
             <a class="btn" href="https://dzj.hubei.gov.cn/" target="_blank" rel="noopener">湖北省地质局 ↗</a>
             <a class="btn" href="https://www.slrsks.cn/" target="_blank" rel="noopener">水利部人事招聘平台 ↗</a>
             <a class="btn" href="https://www.cgs.gov.cn/" target="_blank" rel="noopener">中国地质调查局 ↗</a>
@@ -617,16 +620,29 @@
     }
 
     function renderDailyPlan() {
+      const today = getLocalTodayBj();
+      const urgentParts = [];
+      if (today >= "2027-01-05" && today <= "2027-01-25") {
+        urgentParts.push(
+          '<div class="notice-banner" style="background:#fef2f2;border-color:#fca5a5;border-left-color:#dc2626;"><h3 style="color:#991b1b;">🚨 今日必看提醒 · 2027 湖北烟草黄金报名窗口（仅 6-7 天！）</h3><div style="font-size:13px;color:#7f1d1d;">请今天花 30 秒点开瞄一眼湖北中烟 / 湖北烟草局是否发 2027 公告：</div><div class="job-actions" style="margin-top:7px;"><a class="btn btn-primary" href="http://www.tobacco.gov.cn/gjyc/zpxx/list.shtml" target="_blank" rel="noopener">中国烟草人才招聘平台 ↗</a><a class="btn" href="http://hbgy.tobacco.com.cn/" target="_blank" rel="noopener">湖北中烟官网 ↗</a><a class="btn" href="https://hb.tobacco.gov.cn/portal-web/" target="_blank" rel="noopener">湖北烟草局 ↗</a></div></div>'
+        );
+      }
+      if (today >= "2027-01-12" && today <= "2027-02-05") {
+        urgentParts.push(
+          '<div class="notice-banner" style="background:#fef2f2;border-color:#fca5a5;border-left-color:#dc2626;"><h3 style="color:#991b1b;">🚨 今日必看提醒 · 2027 湖北省考公告窗口</h3><div style="font-size:13px;color:#7f1d1d;">顺手点开 <a href="https://rst.hubei.gov.cn/hbrsksw/" target="_blank" rel="noopener">湖北省人事考试网 ↗</a>，公告一出立刻发给我 10 秒筛岗！</div></div>'
+        );
+      }
       const notices = DATA.examNotices || [];
-      document.getElementById("examNoticeBanner").innerHTML =
+      const noticeBox =
         notices.length > 0
-          ? '<div class="notice-banner"><h3>🏛️ 湖北省人事考试网 · 最新官方公告（云端每日监测）</h3><ul>' +
+          ? '<div class="notice-banner"><h3>🏛️ 湖北考公 / 事业编 / 中国烟草 · 最新官方公告（云端每日监测）</h3><ul>' +
             notices
-              .slice(0, 5)
+              .slice(0, 6)
               .map((n) => '<li><a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.title) + " ↗</a></li>")
               .join("") +
             "</ul></div>"
           : "";
+      document.getElementById("examNoticeBanner").innerHTML = urgentParts.join("") + noticeBox;
 
       const plan = getPlanForDate(selectedPlanDate);
       const tasks = plan.tasks || [];

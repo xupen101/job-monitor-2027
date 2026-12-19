@@ -80,9 +80,22 @@
       "status": "ok",
       "fetched": 6,
       "errors": []
+    },
+    {
+      "source": "中国烟草人才招聘平台（湖北中烟/省局）",
+      "status": "ok",
+      "fetched": 1,
+      "errors": []
     }
   ],
   "examNotices": [
+    {
+      "id": "88925d99c1be4b",
+      "title": "【中国烟草】国家烟草专卖局 中国烟草总公司机关及所属单位2027年度公开招聘公告",
+      "url": "http://www.tobacco.gov.cn/gjyc/zpxx/202610/f39b2bd080dc4d3d87d069b7fe1c4840.shtml",
+      "source": "中国烟草人才招聘平台",
+      "checkedAt": "2026-12-19"
+    },
     {
       "id": "ee99f3db5612ae",
       "title": "湖北省气象部门2027年度事业单位公开招聘应届高校毕业生考试报名入口",
