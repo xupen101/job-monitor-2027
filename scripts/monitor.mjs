@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const PROFILE_PATH = path.join(ROOT, "config", "profile.json");
+const DAILY_PLAN_PATH = path.join(ROOT, "config", "daily_plan.json");
 const DATA_DIR = path.join(ROOT, "data");
 const JOBS_PATH = path.join(DATA_DIR, "jobs.json");
 const RUN_LOG_PATH = path.join(DATA_DIR, "run_log.json");
@@ -240,12 +241,13 @@ function evaluateJob(raw, todayStr) {
 
   const region = classifyRegion(city);
   if (region === "武汉") {
-    score += 10;
-    reasons.push("武汉本地优先");
+    score += 18;
+    reasons.push("武汉本地定居绝对优先");
   } else if (region === "湖北(非武汉)") {
-    score += 5;
+    score += 8;
+    reasons.push("湖北省内优先");
   } else if (["长三角", "珠三角/华南", "成渝/西南", "京津/华北", "华中/西北"].includes(region)) {
-    score += 4;
+    score += 3;
   }
 
   const orgType = classifyOrgType(company, raw.orgNature);
@@ -653,32 +655,117 @@ async function fetchSasac(todayStr) {
 }
 
 // ============================================================
-// 每日 HTML 邮件早报生成 + 手机 Webhook 推送（飞书/企微/Server酱/PushPlus）
+// 数据源 6：湖北省人事考试网（2027 湖北省考 / 省直事业单位 / 选调生）
 // ============================================================
-function buildEmailDigestHtml(todayStr, stats, jobs, dashboardUrl) {
-  const topA = jobs.filter((j) => j.tier === "A").slice(0, 12);
-  const newTop = jobs.filter((j) => j.isNewToday && j.tier !== "C").slice(0, 10);
-  const displayList = newTop.length > 0 ? newTop : topA;
+async function fetchHubeiExam(todayStr) {
+  const notices = [];
+  const baseUrl = "https://rst.hubei.gov.cn/hbrsksw/";
+  try {
+    const res = await fetchWithTimeout(baseUrl, {}, 10000);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
+    const seen = new Set();
+    const re = /<a[^>]+href="([^"]+)"[^>]*title="([^"]+)"/g;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      const title = cleanText(m[2]);
+      if (!/2027|2026/.test(title)) continue;
+      if (!/公务员|事业|招聘|招录|选调|报名|公告/.test(title)) continue;
+      if (/报名人数|三支一扶.*西藏/.test(title)) continue;
+      const url = m[1].startsWith("http") ? m[1] : new URL(m[1], baseUrl).href;
+      if (seen.has(title)) continue;
+      seen.add(title);
+      notices.push({
+        id: makeId("hbexam|" + title),
+        title,
+        url,
+        source: "湖北省人事考试网",
+        checkedAt: todayStr,
+      });
+    }
+    return { source: "湖北省人事考试网（考公/事业编）", status: "ok", fetched: notices.length, errors: [], notices };
+  } catch (err) {
+    return { source: "湖北省人事考试网（考公/事业编）", status: "failed", fetched: 0, errors: [err.message], notices: [] };
+  }
+}
+
+// ============================================================
+// 按当前北京时间抽取今日详细行动计划
+// ============================================================
+function pickTodayPlan(planConfig, todayStr) {
+  if (!planConfig) return null;
+  const exact = (planConfig.days || []).find((d) => d.date === todayStr);
+  if (exact) return exact;
+  // 若早于 start_date（如 12-19 晚预览明天）则展示第 1 天
+  if (planConfig.days?.length && todayStr < planConfig.days[0].date) {
+    return { ...planConfig.days[0], date: todayStr, note: "明日启动预热" };
+  }
+  const dow = String(new Date(todayStr + "T00:00:00+08:00").getDay());
+  const tpl = planConfig.recurring_weekly_template?.[dow];
+  return tpl ? { date: todayStr, ...tpl } : null;
+}
+
+// ============================================================
+// 每日 HTML 邮件早报生成 + 手机 Webhook 推送（顶部放今日详细计划！）
+// ============================================================
+function buildEmailDigestHtml(todayStr, stats, jobs, examNotices, todayPlan, dashboardUrl) {
+  const planHtml = todayPlan
+    ? `
+    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-left:4px solid #1d4ed8;border-radius:8px;padding:12px 14px;margin:12px 0;">
+      <div style="font-size:15px;font-weight:700;color:#1e3a8a;margin-bottom:4px;">📅 今日详细行动清单（${todayStr} · ${todayPlan.phase}）</div>
+      <div style="font-size:12px;color:#475569;margin-bottom:8px;">今日重心：${todayPlan.focus}</div>
+      ${(todayPlan.tasks || [])
+        .map(
+          (t) => `
+          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;padding:8px 10px;margin-bottom:6px;">
+            <div style="font-size:13px;font-weight:700;color:#0f172a;">[${t.cat}] ${t.time} · ${t.title}</div>
+            <div style="font-size:12px;color:#475569;margin-top:2px;">${t.detail}</div>
+          </div>`
+        )
+        .join("")}
+    </div>`
+    : "";
+
+  const examHtml =
+    examNotices && examNotices.length > 0
+      ? `
+      <div style="background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;border-radius:8px;padding:10px 14px;margin:12px 0;">
+        <div style="font-size:14px;font-weight:700;color:#92400e;margin-bottom:6px;">🏛️ 湖北省考 / 事业编最新官方动态（湖北省人事考试网）</div>
+        <ul style="margin:0;padding-left:18px;font-size:13px;">
+          ${examNotices
+            .slice(0, 6)
+            .map((n) => `<li style="margin-bottom:4px;"><a href="${n.url}" style="color:#1d4ed8;">${n.title}</a></li>`)
+            .join("")}
+        </ul>
+      </div>`
+      : "";
+
+  const wuhanTop = jobs.filter((j) => j.region === "武汉" && j.tier !== "C").slice(0, 6);
+  const otherA = jobs.filter((j) => j.region !== "武汉" && j.tier === "A").slice(0, 6);
+  const displayList = [...wuhanTop, ...otherA].slice(0, 12);
   const rows = displayList
     .map(
       (j, i) => `
       <tr>
         <td style="padding:8px;border-bottom:1px solid #e2e8f0;">${i + 1}</td>
-        <td style="padding:8px;border-bottom:1px solid #e2e8f0;"><strong>${j.tier}池 (${j.score}分)</strong>${j.isNewToday ? ' <span style="color:#b45309;">[新]</span>' : ""}</td>
+        <td style="padding:8px;border-bottom:1px solid #e2e8f0;"><strong>${j.tier}池 (${j.score}分)</strong>${j.region === "武汉" ? ' <span style="color:#047857;">[武汉]</span>' : ""}</td>
         <td style="padding:8px;border-bottom:1px solid #e2e8f0;"><strong>${j.company}</strong><br/>${j.role}</td>
         <td style="padding:8px;border-bottom:1px solid #e2e8f0;">${j.city}</td>
         <td style="padding:8px;border-bottom:1px solid #e2e8f0;">${j.deadline || j.publishDate}</td>
-        <td style="padding:8px;border-bottom:1px solid #e2e8f0;"><a href="${j.url}">直达网申</a></td>
+        <td style="padding:8px;border-bottom:1px solid #e2e8f0;"><a href="${j.url}">直达</a></td>
       </tr>`
     )
     .join("");
 
   return `
   <div style="font-family:Microsoft YaHei,Arial,sans-serif;max-width:760px;margin:0 auto;color:#0f172a;">
-    <h2 style="color:#1e3a8a;">2027 届校招云端日报（${todayStr}）</h2>
-    <p>全量在招 <strong>${stats.total}</strong> 岗 ｜ 今日新增 <strong>${stats.newToday}</strong> 岗 ｜ A池核心 <strong>${stats.tierA}</strong> ｜ B池扩面 <strong>${stats.tierB}</strong> ｜ 武汉 <strong>${stats.wuhanCount}</strong> ｜ 无CET-6硬卡 <strong>${stats.noCet6HardCount}</strong></p>
-    <p><a href="${dashboardUrl}" style="display:inline-block;background:#1d4ed8;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;">打开完整交互网页看板 ↗</a></p>
-    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;">
+    <h2 style="color:#1e3a8a;margin-bottom:6px;">2027 毕业破局每日早报（${todayStr}）</h2>
+    <p style="font-size:13px;color:#334155;margin-top:0;">武汉本地 <strong>${stats.wuhanCount}</strong> 岗 ｜ 全量在招 <strong>${stats.total}</strong> 岗（A池 ${stats.tierA} / 无CET-6硬卡 ${stats.noCet6HardCount}）</p>
+    <p><a href="${dashboardUrl}" style="display:inline-block;background:#1d4ed8;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;">📱 打开手机端打卡与求职中控台 ↗</a></p>
+    ${planHtml}
+    ${examHtml}
+    <h3 style="color:#0f172a;font-size:15px;margin:14px 0 6px;">💼 武汉优先 & A 池重点岗位精选</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
       <thead>
         <tr style="background:#f1f5f9;text-align:left;">
           <th style="padding:8px;">#</th><th style="padding:8px;">层级</th><th style="padding:8px;">单位与岗位</th><th style="padding:8px;">城市</th><th style="padding:8px;">时间</th><th style="padding:8px;">入口</th>
@@ -686,7 +773,7 @@ function buildEmailDigestHtml(todayStr, stats, jobs, dashboardUrl) {
       </thead>
       <tbody>${rows}</tbody>
     </table>
-    <p style="font-size:12px;color:#64748b;margin-top:16px;">本邮件由 GitHub Actions 云端自动发送，不依赖本地电脑。</p>
+    <p style="font-size:12px;color:#64748b;margin-top:16px;">本早报由 GitHub Actions 云端定时生成发送，不依赖本地电脑。</p>
   </div>`;
 }
 
@@ -749,23 +836,30 @@ async function main() {
 
   console.log(`[${nowBj} Asia/Shanghai] Starting v3.0 cloud job monitor...`);
 
-  const [igRes, ncssRes, bysjyRes, slrsksRes, sasacRes] = await Promise.all([
+  const [igRes, ncssRes, bysjyRes, slrsksRes, sasacRes, hbExamRes] = await Promise.all([
     fetchIGuopin(profile.search_queries.iguopin_campus, todayStr),
     fetchNcss(profile.search_queries.ncss_campus, todayStr, keepDays),
     fetchBysjy(profile.search_queries.bysjy_campus, todayStr, keepDays),
     fetchSlrsks(todayStr),
     fetchSasac(todayStr),
+    fetchHubeiExam(todayStr),
   ]);
 
-  const sourceReports = [igRes, ncssRes, bysjyRes, slrsksRes, sasacRes].map(({ items, ...rest }) => rest);
+  const sourceReports = [igRes, ncssRes, bysjyRes, slrsksRes, sasacRes, hbExamRes].map(({ items, notices, ...rest }) => rest);
   const rawItems = [...igRes.items, ...ncssRes.items, ...bysjyRes.items, ...slrsksRes.items, ...sasacRes.items];
+  let examNotices = hbExamRes.notices || [];
 
   let prevMap = new Map();
+  let prevExamNotices = [];
   if (fs.existsSync(JOBS_PATH)) {
     try {
       const prev = JSON.parse(fs.readFileSync(JOBS_PATH, "utf-8"));
       for (const j of prev.jobs || []) prevMap.set(j.id, j);
+      prevExamNotices = prev.examNotices || [];
     } catch { prevMap = new Map(); }
+  }
+  if (examNotices.length === 0 && prevExamNotices.length > 0) {
+    examNotices = prevExamNotices;
   }
 
   const currentMap = new Map();
@@ -824,7 +918,7 @@ async function main() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(
     JOBS_PATH,
-    JSON.stringify({ updatedAtBj: nowBj, todayBj: todayStr, stats, sources: sourceReports, jobs: merged }, null, 2),
+    JSON.stringify({ updatedAtBj: nowBj, todayBj: todayStr, stats, sources: sourceReports, examNotices, jobs: merged }, null, 2),
     "utf-8"
   );
 
@@ -841,8 +935,11 @@ async function main() {
   });
   fs.writeFileSync(RUN_LOG_PATH, JSON.stringify(logs.slice(0, 30), null, 2), "utf-8");
 
+  let planConfig = null;
+  try { planConfig = JSON.parse(fs.readFileSync(DAILY_PLAN_PATH, "utf-8")); } catch {}
+  const todayPlan = pickTodayPlan(planConfig, todayStr);
   const dashboardUrl = process.env.DASHBOARD_URL || "https://xupen101.github.io/job-monitor-2027/";
-  const digestHtml = buildEmailDigestHtml(todayStr, stats, merged, dashboardUrl);
+  const digestHtml = buildEmailDigestHtml(todayStr, stats, merged, examNotices, todayPlan, dashboardUrl);
   fs.writeFileSync(DIGEST_HTML_PATH, digestHtml, "utf-8");
 
   console.log(`Done in ${((Date.now() - startMs) / 1000).toFixed(1)}s:`, stats);
