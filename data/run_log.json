@@ -1,5 +1,67 @@
 [
   {
+    "runAtBj": "2026-12-20 12:08:43",
+    "durationSec": 44.7,
+    "rawFetched": 1008,
+    "total": 959,
+    "newToday": 18,
+    "tierA": 214,
+    "tierB": 663,
+    "tierC": 82,
+    "wuhanCount": 19,
+    "internCount": 8,
+    "urgentCount": 1,
+    "noCet6HardCount": 918,
+    "sources": [
+      {
+        "source": "国聘网（校招API×2页）",
+        "status": "ok",
+        "fetched": 579,
+        "errors": []
+      },
+      {
+        "source": "国家大学生就业服务平台（24365）",
+        "status": "ok",
+        "fetched": 357,
+        "errors": []
+      },
+      {
+        "source": "云就业全国高校联盟（岗位+简章）",
+        "status": "ok",
+        "fetched": 72,
+        "errors": []
+      },
+      {
+        "source": "水利部人事招聘考试平台",
+        "status": "ok",
+        "fetched": 0,
+        "errors": []
+      },
+      {
+        "source": "国务院国资委央企招聘栏",
+        "status": "failed",
+        "fetched": 0,
+        "errors": [
+          "fetch failed"
+        ]
+      },
+      {
+        "source": "湖北省人事考试网（考公/事业编）",
+        "status": "ok",
+        "fetched": 6,
+        "errors": []
+      },
+      {
+        "source": "中国烟草人才招聘平台（湖北中烟/省局）",
+        "status": "failed",
+        "fetched": 0,
+        "errors": [
+          "The operation was aborted due to timeout"
+        ]
+      }
+    ]
+  },
+  {
     "runAtBj": "2026-12-20 00:14:15",
     "durationSec": 38.3,
     "rawFetched": 1037,
