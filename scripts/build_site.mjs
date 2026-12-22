@@ -211,6 +211,7 @@ const html = `<!DOCTYPE html>
     .task-detail { font-size: 13px; color: #475569; }
     .task-resource { margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
     .task-mat { font-size: 12.5px; color: #065f46; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 5px 9px; border-radius: 7px; }
+    .task-skip { font-size: 12.5px; color: #9a3412; background: #fff7ed; border: 1px solid #fed7aa; padding: 5px 9px; border-radius: 7px; }
     .task-course-link {
       display: inline-flex;
       align-items: center;
@@ -745,8 +746,11 @@ const html = `<!DOCTYPE html>
               '<div class="task-detail">' +
               esc(t.detail) +
               "</div>" +
-              (t.course || t.materials
+              (t.course || t.materials || t.skipTip
                 ? '<div class="task-resource">' +
+                  (t.skipTip
+                    ? '<div class="task-skip">⚡ <strong>工科跳看建议：</strong>' + esc(t.skipTip) + "</div>"
+                    : "") +
                   (t.course
                     ? '<a class="task-course-link" href="' +
                       esc(t.course.url) +
