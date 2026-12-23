@@ -267,6 +267,51 @@
     .table-wrap { overflow-x: auto; }
     .form-grid { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; margin-bottom: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
     .form-grid input, .form-grid select { border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px; }
+    .sync-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .sync-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .sync-status { font-size: 12.5px; color: var(--muted); }
+    .sync-status strong { color: var(--text); }
+    .sync-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sync-btn { padding: 6px 10px; font-size: 12.5px; }
+    .sync-drawer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: none;
+      font-size: 12.5px;
+      color: #334155;
+    }
+    .sync-drawer.open { display: block; }
+    .sync-input-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; align-items: center; }
+    .sync-input-row input[type="password"], .sync-input-row input[type="text"] {
+      flex: 1;
+      min-width: 210px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+    .sync-preview {
+      margin-top: 8px;
+      width: 100%;
+      min-height: 110px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #1e293b;
+      background: #f8fafc;
+      display: none;
+    }
+    .sync-preview.open { display: block; }
     .empty { text-align: center; padding: 34px 16px; color: var(--muted); background: var(--surface); border-radius: var(--radius); border: 1px dashed var(--border); }
     footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; }
   </style>
@@ -313,6 +358,32 @@
           <div style="font-size:22px;font-weight:800;color:#047857;" id="planProgressText">0 / 0</div>
           <div style="font-size:12px;color:#64748b;" id="planStreakText">已打卡 0 天</div>
         </div>
+      </div>
+      <div class="sync-card">
+        <div class="sync-row">
+          <div class="sync-status" id="syncStatusText">☁️ 进度仅存本机浏览器 · 点右侧按钮一键复制或同步 GitHub</div>
+          <div class="sync-actions">
+            <button class="btn sync-btn" id="copyProgressBtn">📋 一键复制进度</button>
+            <button class="btn btn-primary sync-btn" id="pushSyncBtn">⬆️ 同步到 GitHub</button>
+            <button class="btn sync-btn" id="pullSyncBtn">⬇️ 从云端恢复</button>
+            <button class="btn btn-ghost sync-btn" id="toggleSyncCfgBtn">⚙️ 绑定 Token</button>
+          </div>
+        </div>
+        <div class="sync-drawer" id="syncDrawer">
+          <div style="line-height:1.6;">
+            <strong>跨设备 &amp; AI 直读同步说明（仅需配置 1 次）：</strong><br/>
+            1. 点这里打开 GitHub 创建最小权限令牌：<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;">创建 Fine-grained Token ↗</a><br/>
+            2. Repository access 选 <code>Only select repositories</code> → 仅勾选 <code>job-monitor-2027</code>；Permissions → <code>Repository permissions</code> → <code>Contents</code> 选 <strong>Read and write</strong>。<br/>
+            3. 生成后粘贴到下方保存（<strong>仅存在你当前浏览器本地</strong>，同步文件为仓库内 <code>data/user_progress.json</code>，请勿在备注填写隐私信息）。
+          </div>
+          <div class="sync-input-row">
+            <input type="password" id="ghTokenInput" placeholder="粘贴 github_pat_... 令牌（仅存本机浏览器）" autocomplete="off" />
+            <button class="btn btn-success sync-btn" id="saveTokenBtn">保存 Token</button>
+            <button class="btn btn-ghost sync-btn" id="clearTokenBtn">清除本机 Token</button>
+            <label class="check-label" style="font-size:12px;"><input type="checkbox" id="autoSyncToggle" /> 打卡后自动同步</label>
+          </div>
+        </div>
+        <textarea class="sync-preview" id="copyPreviewBox" readonly></textarea>
       </div>
       <div id="planTaskList"></div>
     </section>
@@ -489,10 +560,18 @@
     const LS_STATE_KEY = "xph_job_board_state_v2";
     const LS_APPS_KEY = "xph_job_board_apps_v2";
     const LS_PLAN_KEY = "xph_daily_plan_checks_v4";
+    const LS_PLAN_META_KEY = "xph_daily_plan_meta_v1";
+    const LS_GH_TOKEN_KEY = "xph_gh_sync_token_v1";
+    const LS_GH_SYNC_META_KEY = "xph_gh_sync_meta_v1";
+    const GH_SYNC_REPO = "xupen101/job-monitor-2027";
+    const GH_SYNC_PATH = "data/user_progress.json";
 
     let DATA = window.__INITIAL_DATA__;
     let userState = loadJson(LS_STATE_KEY, { fav: {}, ignored: {}, applied: {} });
     let planChecks = loadJson(LS_PLAN_KEY, {});
+    let planTaskMeta = loadJson(LS_PLAN_META_KEY, {});
+    let syncMeta = loadJson(LS_GH_SYNC_META_KEY, { lastSyncAt: "", autoSync: false });
+    let autoSyncTimer = null;
     let userApps = null;
     let selectedPlanDate = null;
 
@@ -508,6 +587,245 @@
     function getLocalTodayBj() {
       const d = new Date(Date.now() + 8 * 3600 * 1000);
       return d.toISOString().slice(0, 10);
+    }
+    function getLocalNowBj() {
+      const d = new Date(Date.now() + 8 * 3600 * 1000);
+      return d.toISOString().replace("T", " ").slice(0, 19);
+    }
+    function getGhToken() {
+      try { return (localStorage.getItem(LS_GH_TOKEN_KEY) || "").trim(); } catch { return ""; }
+    }
+    function setGhToken(tok) {
+      try {
+        if (tok) localStorage.setItem(LS_GH_TOKEN_KEY, tok.trim());
+        else localStorage.removeItem(LS_GH_TOKEN_KEY);
+      } catch {}
+    }
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+    function base64ToUtf8(b64) {
+      return decodeURIComponent(escape(atob(String(b64 || "").replace(/\s/g, ""))));
+    }
+    function setSyncStatus(msg, isError) {
+      const el = document.getElementById("syncStatusText");
+      if (!el) return;
+      el.style.color = isError ? "#b91c1c" : "";
+      el.innerHTML = msg;
+    }
+    function refreshSyncUi() {
+      const hasTok = !!getGhToken();
+      const autoEl = document.getElementById("autoSyncToggle");
+      if (autoEl) autoEl.checked = !!syncMeta.autoSync;
+      const cfgBtn = document.getElementById("toggleSyncCfgBtn");
+      if (cfgBtn) cfgBtn.textContent = hasTok ? "⚙️ Token 已绑定" : "⚙️ 绑定 Token";
+      if (syncMeta.lastSyncAt) {
+        setSyncStatus("☁️ 最近云端同步：<strong>" + esc(syncMeta.lastSyncAt) + "</strong>" + (hasTok ? (syncMeta.autoSync ? " · 自动同步已开" : " · Token已绑定") : " · 仅可读恢复"));
+      } else if (hasTok) {
+        setSyncStatus("🔑 本机已绑定 Token，点「⬆️ 同步到 GitHub」即可上传进度");
+      } else {
+        setSyncStatus("☁️ 进度仅存本机浏览器 · 可直接点「📋 一键复制进度」或绑定 Token 同步 GitHub");
+      }
+    }
+    function buildProgressSummary() {
+      const today = getLocalTodayBj();
+      const dp = DATA.dailyPlan || {};
+      const planVer = dp.version || "-";
+      const dates = Object.keys(planChecks)
+        .filter((d) => Object.values(planChecks[d] || {}).some(Boolean))
+        .sort();
+      const lines = [];
+      lines.push("【2027毕业破局中控台 · 进度快照】");
+      lines.push("导出时间：" + getLocalNowBj() + "｜当前计划版本：v" + planVer + "｜累计打卡：" + dates.length + " 天｜投递台账：" + (userApps || []).length + " 家");
+      lines.push("");
+      if (!dates.length) {
+        lines.push("打卡记录：暂无已勾选任务。");
+      } else {
+        lines.push("一、已打卡明细：");
+        for (const d of dates) {
+          const checkedIds = Object.keys(planChecks[d] || {}).filter((k) => planChecks[d][k]).sort();
+          const exactDay = (dp.days || []).find((x) => x.date === d);
+          const metaDay = planTaskMeta[d] || {};
+          lines.push("- " + d + "（" + weekdayCn(d) + "，已完成 " + checkedIds.length + " 项）：");
+          for (const tid of checkedIds) {
+            const metaItem = metaDay[tid];
+            const planItem = exactDay && (exactDay.tasks || []).find((t) => t.id === tid);
+            const title = (metaItem && metaItem.title) || (planItem && planItem.title) || ("任务 " + tid + "（旧版计划已勾选）");
+            lines.push("  [x] " + tid + ": " + title);
+          }
+          if (exactDay) {
+            const undone = (exactDay.tasks || []).filter((t) => !planChecks[d][t.id]);
+            for (const u of undone) {
+              lines.push("  [ ] " + u.id + ": " + u.title);
+            }
+          }
+        }
+      }
+      const curPlan = getPlanForDate(selectedPlanDate || today);
+      if (curPlan && !dates.includes(curPlan.date) && (curPlan.tasks || []).length) {
+        lines.push("");
+        lines.push("二、当前视图日期（" + curPlan.date + " · " + (curPlan.phase || "") + "）：尚未勾选");
+      }
+      if ((userApps || []).length) {
+        lines.push("");
+        lines.push("三、投递台账（共 " + userApps.length + " 家，按最近更新）：");
+        for (const a of userApps.slice(0, 12)) {
+          lines.push("- " + a.company + "｜" + a.role + "｜" + (a.status || "-") + "（更新：" + (a.lastUpdate || a.appliedDate || "-") + "）");
+        }
+      }
+      return lines.join("\n");
+    }
+    async function copyProgressToClipboard() {
+      const text = buildProgressSummary();
+      const box = document.getElementById("copyPreviewBox");
+      if (box) box.value = text;
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch {}
+      if (!copied && box) {
+        box.classList.add("open");
+        box.focus();
+        box.select();
+        try { copied = document.execCommand("copy"); } catch {}
+      }
+      if (copied) {
+        setSyncStatus("✅ <strong>进度摘要已复制到剪贴板！</strong>直接粘贴发给 AI 即可（共 " + countCheckedDays() + " 天打卡）");
+        if (box) box.classList.remove("open");
+      } else {
+        setSyncStatus("⚠️ 浏览器拦截了自动复制，请长按下方文本框全选复制", true);
+        if (box) box.classList.add("open");
+      }
+    }
+    async function pushProgressToGitHub(isAuto) {
+      const tok = getGhToken();
+      if (!tok) {
+        if (!isAuto) {
+          document.getElementById("syncDrawer").classList.add("open");
+          setSyncStatus("🔑 请先在下方粘贴最小权限 GitHub Token（仅存本机浏览器）", true);
+        }
+        return;
+      }
+      const pushBtn = document.getElementById("pushSyncBtn");
+      if (pushBtn) pushBtn.disabled = true;
+      setSyncStatus("⏳ 正在同步打卡与投递进度到 GitHub...");
+      try {
+        const apiUrl = "https://api.github.com/repos/" + GH_SYNC_REPO + "/contents/" + GH_SYNC_PATH;
+        const headers = {
+          Accept: "application/vnd.github+json",
+          Authorization: "Bearer " + tok,
+        };
+        let sha = null;
+        const getRes = await fetch(apiUrl + "?t=" + Date.now(), { headers, cache: "no-store" });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha || null;
+        } else if (getRes.status !== 404) {
+          const errJson = await getRes.json().catch(() => ({}));
+          throw new Error("读取失败 HTTP " + getRes.status + (errJson.message ? ": " + errJson.message : ""));
+        }
+        const nowBj = getLocalNowBj();
+        const payload = {
+          schemaVersion: 1,
+          updatedAtBj: nowBj,
+          planVersion: (DATA.dailyPlan && DATA.dailyPlan.version) || "",
+          checkedDaysCount: countCheckedDays(),
+          planChecks,
+          planTaskMeta,
+          userState,
+          userApps: userApps || [],
+          readableSummary: buildProgressSummary(),
+        };
+        const bodyObj = {
+          message: "chore(sync): update study & job progress (" + nowBj.slice(0, 16) + ")",
+          content: utf8ToBase64(JSON.stringify(payload, null, 2) + "\n"),
+          branch: "main",
+        };
+        if (sha) bodyObj.sha = sha;
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify(bodyObj),
+        });
+        if (!putRes.ok) {
+          const errJson = await putRes.json().catch(() => ({}));
+          throw new Error("写入失败 HTTP " + putRes.status + (errJson.message ? ": " + errJson.message : ""));
+        }
+        syncMeta.lastSyncAt = nowBj;
+        saveJson(LS_GH_SYNC_META_KEY, syncMeta);
+        setSyncStatus("✅ <strong>已同步到 GitHub！</strong>(" + esc(nowBj) + ") 手机/电脑可互相同步，AI 也能直接查看");
+      } catch (err) {
+        setSyncStatus("❌ 同步失败：" + esc(err && err.message ? err.message : String(err)), true);
+      } finally {
+        if (pushBtn) pushBtn.disabled = false;
+      }
+    }
+    async function pullProgressFromGitHub() {
+      const pullBtn = document.getElementById("pullSyncBtn");
+      if (pullBtn) pullBtn.disabled = true;
+      setSyncStatus("⏳ 正在从 GitHub 拉取云端进度...");
+      try {
+        const tok = getGhToken();
+        const apiUrl = "https://api.github.com/repos/" + GH_SYNC_REPO + "/contents/" + GH_SYNC_PATH + "?t=" + Date.now();
+        const headers = { Accept: "application/vnd.github+json" };
+        if (tok) headers.Authorization = "Bearer " + tok;
+        const res = await fetch(apiUrl, { headers, cache: "no-store" });
+        if (res.status === 404) {
+          setSyncStatus("ℹ️ 云端暂无同步记录：请先在已打卡设备上点一次「⬆️ 同步到 GitHub」");
+          return;
+        }
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => ({}));
+          throw new Error("HTTP " + res.status + (errJson.message ? ": " + errJson.message : ""));
+        }
+        const meta = await res.json();
+        const remote = JSON.parse(base64ToUtf8(meta.content || ""));
+        const remoteTime = remote.updatedAtBj || "未知时间";
+        const remoteDays = Object.keys(remote.planChecks || {}).filter((d) => Object.values(remote.planChecks[d] || {}).some(Boolean)).length;
+        if (!confirm("发现云端记录（更新于 " + remoteTime + "，含 " + remoteDays + " 天打卡、" + ((remote.userApps || []).length) + " 条投递）。\n\n确认用云端记录覆盖当前设备本地进度吗？")) {
+          refreshSyncUi();
+          return;
+        }
+        if (remote.planChecks && typeof remote.planChecks === "object") {
+          planChecks = remote.planChecks;
+          saveJson(LS_PLAN_KEY, planChecks);
+        }
+        if (remote.planTaskMeta && typeof remote.planTaskMeta === "object") {
+          planTaskMeta = remote.planTaskMeta;
+          saveJson(LS_PLAN_META_KEY, planTaskMeta);
+        }
+        if (remote.userState && typeof remote.userState === "object") {
+          userState = { fav: {}, ignored: {}, applied: {}, ...remote.userState };
+          saveJson(LS_STATE_KEY, userState);
+        }
+        if (Array.isArray(remote.userApps)) {
+          userApps = remote.userApps;
+          saveJson(LS_APPS_KEY, userApps);
+        }
+        syncMeta.lastSyncAt = remoteTime;
+        saveJson(LS_GH_SYNC_META_KEY, syncMeta);
+        renderHeaderAndKpis();
+        renderDailyPlan();
+        renderJobs();
+        renderApps();
+        setSyncStatus("✅ <strong>已从云端恢复进度！</strong>(云端时间：" + esc(remoteTime) + ")");
+      } catch (err) {
+        setSyncStatus("❌ 拉取失败：" + esc(err && err.message ? err.message : String(err)), true);
+      } finally {
+        if (pullBtn) pullBtn.disabled = false;
+      }
+    }
+    function scheduleAutoSync() {
+      if (!syncMeta.autoSync || !getGhToken()) return;
+      if (autoSyncTimer) clearTimeout(autoSyncTimer);
+      setSyncStatus("⏳ 已记录本地打卡，2 秒后自动同步到 GitHub...");
+      autoSyncTimer = setTimeout(() => {
+        autoSyncTimer = null;
+        pushProgressToGitHub(true);
+      }, 2200);
     }
     function shiftDate(dateStr, deltaDays) {
       const d = new Date(dateStr + "T00:00:00Z");
@@ -940,10 +1258,28 @@
 
     function togglePlanTask(taskId) {
       if (!planChecks[selectedPlanDate]) planChecks[selectedPlanDate] = {};
-      planChecks[selectedPlanDate][taskId] = !planChecks[selectedPlanDate][taskId];
+      const nextVal = !planChecks[selectedPlanDate][taskId];
+      planChecks[selectedPlanDate][taskId] = nextVal;
       saveJson(LS_PLAN_KEY, planChecks);
+      if (!planTaskMeta[selectedPlanDate]) planTaskMeta[selectedPlanDate] = {};
+      if (nextVal) {
+        const curPlan = getPlanForDate(selectedPlanDate);
+        const taskObj = (curPlan.tasks || []).find((t) => t.id === taskId);
+        if (taskObj) {
+          planTaskMeta[selectedPlanDate][taskId] = {
+            title: taskObj.title,
+            cat: taskObj.cat || "",
+            time: taskObj.time || "",
+            doneAt: getLocalNowBj(),
+          };
+        }
+      } else {
+        delete planTaskMeta[selectedPlanDate][taskId];
+      }
+      saveJson(LS_PLAN_META_KEY, planTaskMeta);
       renderHeaderAndKpis();
       renderDailyPlan();
+      scheduleAutoSync();
     }
 
     function toggleFav(id) {
@@ -980,6 +1316,7 @@
       renderHeaderAndKpis();
       renderJobs();
       renderApps();
+      scheduleAutoSync();
     }
 
     document.getElementById("planTaskList").addEventListener("click", (e) => {
@@ -999,6 +1336,41 @@
       selectedPlanDate = getLocalTodayBj();
       renderDailyPlan();
     });
+    document.getElementById("copyProgressBtn").addEventListener("click", copyProgressToClipboard);
+    document.getElementById("pushSyncBtn").addEventListener("click", () => pushProgressToGitHub(false));
+    document.getElementById("pullSyncBtn").addEventListener("click", pullProgressFromGitHub);
+    document.getElementById("toggleSyncCfgBtn").addEventListener("click", () => {
+      const drawer = document.getElementById("syncDrawer");
+      drawer.classList.toggle("open");
+      const inp = document.getElementById("ghTokenInput");
+      if (drawer.classList.contains("open") && inp && !inp.value) {
+        const cur = getGhToken();
+        if (cur) inp.placeholder = "已保存 Token（" + cur.slice(0, 12) + "...），留空保留或粘贴新值替换";
+      }
+    });
+    document.getElementById("saveTokenBtn").addEventListener("click", () => {
+      const inp = document.getElementById("ghTokenInput");
+      const val = (inp.value || "").trim();
+      if (!val) { setSyncStatus("⚠️ 请先粘贴有效 Token", true); return; }
+      setGhToken(val);
+      inp.value = "";
+      document.getElementById("syncDrawer").classList.remove("open");
+      refreshSyncUi();
+      setSyncStatus("✅ Token 已保存到本机浏览器！现在可以点「⬆️ 同步到 GitHub」");
+    });
+    document.getElementById("clearTokenBtn").addEventListener("click", () => {
+      setGhToken("");
+      syncMeta.autoSync = false;
+      saveJson(LS_GH_SYNC_META_KEY, syncMeta);
+      document.getElementById("ghTokenInput").value = "";
+      refreshSyncUi();
+      setSyncStatus("🗑️ 已清除本机保存的 Token");
+    });
+    document.getElementById("autoSyncToggle").addEventListener("change", (e) => {
+      syncMeta.autoSync = !!e.target.checked;
+      saveJson(LS_GH_SYNC_META_KEY, syncMeta);
+      refreshSyncUi();
+    });
 
     document.getElementById("jobList").addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-action]");
@@ -1016,6 +1388,7 @@
       saveJson(LS_APPS_KEY, userApps);
       renderHeaderAndKpis();
       renderApps();
+      scheduleAutoSync();
     });
     document.getElementById("appsTbody").addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-app-delete-idx]");
@@ -1033,6 +1406,7 @@
       renderHeaderAndKpis();
       renderJobs();
       renderApps();
+      scheduleAutoSync();
     });
     document.getElementById("addAppBtn").addEventListener("click", () => {
       const company = document.getElementById("newAppCompany").value.trim();
@@ -1057,6 +1431,7 @@
       document.getElementById("newAppTodo").value = "";
       renderHeaderAndKpis();
       renderApps();
+      scheduleAutoSync();
     });
     document.getElementById("exportAppsBtn").addEventListener("click", () => {
       const header = ["单位", "岗位", "城市", "性质", "状态", "投递日", "更新日", "待办", "备注"];
@@ -1094,6 +1469,7 @@
       initApps();
       renderHeaderAndKpis();
       renderDailyPlan();
+      refreshSyncUi();
       renderExamGuide();
       renderJobs();
       renderApps();

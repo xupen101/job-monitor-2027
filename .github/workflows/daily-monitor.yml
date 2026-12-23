@@ -65,6 +65,7 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "chore: daily cloud job monitor update ($(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M'))"
+            git pull --rebase origin main
             git push
           fi
 
