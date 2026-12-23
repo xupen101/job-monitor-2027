@@ -1,5 +1,5 @@
 {
-  "updatedAtBj": "2026-12-23 21:10:24",
+  "updatedAtBj": "2026-12-23 21:59:35",
   "todayBj": "2026-12-23",
   "stats": {
     "total": 1170,
@@ -22,7 +22,7 @@
     {
       "source": "国家大学生就业服务平台（24365）",
       "status": "ok",
-      "fetched": 360,
+      "fetched": 359,
       "errors": []
     },
     {
