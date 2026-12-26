@@ -1,5 +1,65 @@
 [
   {
+    "runAtBj": "2026-12-26 13:04:36",
+    "durationSec": 36.6,
+    "rawFetched": 990,
+    "total": 1325,
+    "newToday": 37,
+    "tierA": 242,
+    "tierB": 997,
+    "tierC": 86,
+    "wuhanCount": 19,
+    "internCount": 16,
+    "urgentCount": 2,
+    "noCet6HardCount": 1282,
+    "sources": [
+      {
+        "source": "国聘网（校招API×2页）",
+        "status": "ok",
+        "fetched": 570,
+        "errors": []
+      },
+      {
+        "source": "国家大学生就业服务平台（24365）",
+        "status": "ok",
+        "fetched": 337,
+        "errors": []
+      },
+      {
+        "source": "云就业全国高校联盟（岗位+简章）",
+        "status": "ok",
+        "fetched": 61,
+        "errors": []
+      },
+      {
+        "source": "水利部人事招聘考试平台",
+        "status": "ok",
+        "fetched": 0,
+        "errors": []
+      },
+      {
+        "source": "国务院国资委央企招聘栏",
+        "status": "ok",
+        "fetched": 22,
+        "errors": []
+      },
+      {
+        "source": "湖北省人事考试网（考公/事业编）",
+        "status": "ok",
+        "fetched": 6,
+        "errors": []
+      },
+      {
+        "source": "中国烟草人才招聘平台（湖北中烟/省局）",
+        "status": "failed",
+        "fetched": 0,
+        "errors": [
+          "The operation was aborted due to timeout"
+        ]
+      }
+    ]
+  },
+  {
     "runAtBj": "2026-12-26 02:03:22",
     "durationSec": 34.1,
     "rawFetched": 1001,
@@ -1629,51 +1689,6 @@
         "errors": [
           "fetch failed"
         ]
-      },
-      {
-        "source": "全网官方招聘公告定向抓取（RSS）",
-        "status": "ok",
-        "fetched": 0,
-        "okQueries": 6,
-        "totalQueries": 6,
-        "errors": []
-      }
-    ]
-  },
-  {
-    "runAtBj": "2026-12-18 20:20:56",
-    "durationSec": 7.4,
-    "rawFetched": 430,
-    "total": 245,
-    "newToday": 245,
-    "tierA": 63,
-    "tierB": 151,
-    "tierC": 31,
-    "wuhanCount": 5,
-    "urgentCount": 0,
-    "noCet6HardCount": 234,
-    "sources": [
-      {
-        "source": "国聘网（校园招聘API）",
-        "status": "ok",
-        "fetched": 196,
-        "okQueries": 15,
-        "totalQueries": 15,
-        "errors": []
-      },
-      {
-        "source": "国家大学生就业服务平台（24365）",
-        "status": "ok",
-        "fetched": 211,
-        "okQueries": 15,
-        "totalQueries": 15,
-        "errors": []
-      },
-      {
-        "source": "国务院国资委央企招聘栏",
-        "status": "ok",
-        "fetched": 23,
-        "errors": []
       },
       {
         "source": "全网官方招聘公告定向抓取（RSS）",
