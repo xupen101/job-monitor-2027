@@ -1,5 +1,69 @@
 [
   {
+    "runAtBj": "2026-12-28 01:37:04",
+    "durationSec": 41.5,
+    "rawFetched": 967,
+    "total": 1337,
+    "newToday": 4,
+    "tierA": 241,
+    "tierB": 1010,
+    "tierC": 86,
+    "wuhanCount": 19,
+    "internCount": 17,
+    "urgentCount": 30,
+    "noCet6HardCount": 1294,
+    "sources": [
+      {
+        "source": "国聘网（校招API×2页）",
+        "status": "ok",
+        "fetched": 571,
+        "errors": []
+      },
+      {
+        "source": "国家大学生就业服务平台（24365）",
+        "status": "ok",
+        "fetched": 339,
+        "errors": []
+      },
+      {
+        "source": "云就业全国高校联盟（岗位+简章）",
+        "status": "partial",
+        "fetched": 57,
+        "errors": [
+          "jobs:岩土: fetch failed"
+        ]
+      },
+      {
+        "source": "水利部人事招聘考试平台",
+        "status": "ok",
+        "fetched": 0,
+        "errors": []
+      },
+      {
+        "source": "国务院国资委央企招聘栏",
+        "status": "failed",
+        "fetched": 0,
+        "errors": [
+          "fetch failed"
+        ]
+      },
+      {
+        "source": "湖北省人事考试网（考公/事业编）",
+        "status": "ok",
+        "fetched": 6,
+        "errors": []
+      },
+      {
+        "source": "中国烟草人才招聘平台（湖北中烟/省局）",
+        "status": "failed",
+        "fetched": 0,
+        "errors": [
+          "The operation was aborted due to timeout"
+        ]
+      }
+    ]
+  },
+  {
     "runAtBj": "2026-12-27 12:52:37",
     "durationSec": 41.7,
     "rawFetched": 967,
@@ -1641,52 +1705,6 @@
   {
     "runAtBj": "2026-12-18 21:43:08",
     "durationSec": 37.6,
-    "rawFetched": 1043,
-    "total": 838,
-    "newToday": 593,
-    "tierA": 220,
-    "tierB": 536,
-    "tierC": 82,
-    "wuhanCount": 19,
-    "internCount": 8,
-    "urgentCount": 5,
-    "noCet6HardCount": 797,
-    "sources": [
-      {
-        "source": "国聘网（校招API×2页）",
-        "status": "ok",
-        "fetched": 580,
-        "errors": []
-      },
-      {
-        "source": "国家大学生就业服务平台（24365）",
-        "status": "ok",
-        "fetched": 367,
-        "errors": []
-      },
-      {
-        "source": "云就业全国高校联盟（岗位+简章）",
-        "status": "ok",
-        "fetched": 73,
-        "errors": []
-      },
-      {
-        "source": "水利部人事招聘考试平台",
-        "status": "ok",
-        "fetched": 0,
-        "errors": []
-      },
-      {
-        "source": "国务院国资委央企招聘栏",
-        "status": "ok",
-        "fetched": 23,
-        "errors": []
-      }
-    ]
-  },
-  {
-    "runAtBj": "2026-12-18 21:31:21",
-    "durationSec": 35.1,
     "rawFetched": 1043,
     "total": 838,
     "newToday": 593,
