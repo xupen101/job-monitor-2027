@@ -1,5 +1,5 @@
 {
-  "generatedAtBj": "2026-12-30 03:21:56",
+  "generatedAtBj": "2026-12-30 13:30:35",
   "todayBj": "2026-12-30",
   "profile": {
     "graduation": "2027届硕士（2027年6月毕业）",
@@ -34,15 +34,15 @@
     ]
   },
   "stats": {
-    "total": 1442,
-    "newToday": 25,
+    "total": 1465,
+    "newToday": 36,
     "tierA": 245,
-    "tierB": 1109,
-    "tierC": 88,
+    "tierB": 1131,
+    "tierC": 89,
     "wuhanCount": 19,
-    "internCount": 20,
+    "internCount": 21,
     "urgentCount": 36,
-    "noCet6HardCount": 1398
+    "noCet6HardCount": 1421
   },
   "sources": [
     {
@@ -54,20 +54,14 @@
     {
       "source": "国家大学生就业服务平台（24365）",
       "status": "ok",
-      "fetched": 331,
+      "fetched": 333,
       "errors": []
     },
     {
       "source": "云就业全国高校联盟（岗位+简章）",
-      "status": "failed",
-      "fetched": 0,
-      "errors": [
-        "jobs:岩土: fetch failed",
-        "onlines:岩土: fetch failed",
-        "jobs:地下: fetch failed",
-        "onlines:地下: fetch failed",
-        "jobs:隧道: fetch failed"
-      ]
+      "status": "ok",
+      "fetched": 55,
+      "errors": []
     },
     {
       "source": "水利部人事招聘考试平台",
@@ -78,7 +72,7 @@
     {
       "source": "国务院国资委央企招聘栏",
       "status": "ok",
-      "fetched": 22,
+      "fetched": 21,
       "errors": []
     },
     {
@@ -651,7 +645,7 @@
       "summary": "桥梁设计，港航设计师，机械设计师，材料研发工程师 一、公司简介中交武汉港湾工程设计研究院有限公司（简称武港院）成立于1960年，为中交第二航务工程局有限公司下属全资子公司，位于国家中心城市、长江经济带核心城市——湖北武汉。武港院自2008年起连续16",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -3355,7 +3349,7 @@
       "summary": "水利设计岗 巴州水利水电勘测设计有限责任公司招聘简章巴音郭楞蒙古自治州位于新疆东南部，州府库尔勒市是一座美丽的城市，是古丝绸之路的咽喉要道，先后荣获全国文明城市、国家卫生城市、中国优秀旅游城市、国家环保城市等荣誉",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -3388,7 +3382,7 @@
       "summary": "行业：水利、环境和公共设施管理业；规模：150-500人；专业：土木水利，水利工程；亮点：绩效奖金 岗位晋升 餐补 交通补助 房补",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -3550,7 +3544,7 @@
       "summary": "行业：水利、环境和公共设施管理业；规模：1000-5000人；专业：测绘地理信息类，水文水资源类，水利水电工程，城乡规划与管理类，电气类，土木类，地质类，地图学与地理信息工程；亮点：",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -3876,7 +3870,7 @@
       "summary": "行业：建筑业；规模：150-500人；专业：水文与水资源工程，土木工程，地质工程，城市地下空间工程；亮点：五险一金 免费食宿 周末双休 绩效奖金 岗位晋升",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -4038,7 +4032,7 @@
       "summary": "技术管理岗（27届校招），安全管理岗（27届校招），商务管理岗（27届校招），施工管理岗（2027届校招） 中建六局水利水电建设集团有限公司2027届招聘简章单位简介：中建六局水利水电建设集团有限公司是一家隶属于世界500强企业中国建筑集团的建筑央企，主要从事水利水电、水务环保、基础设施、房建及新兴业务的投",
       "announcementOnly": false,
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -4909,7 +4903,7 @@
       "summary": "行业：水利、环境和公共设施管理业；规模：150-500人；专业：水利工程；亮点：绩效奖金 岗位晋升 带薪年假 学费返还 包吃包住",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -4942,7 +4936,7 @@
       "summary": "经营部合规管理岗，发电厂、枢纽中心、船闸中心等电气管理岗，发电厂、枢纽中心、船闸中心等运维管理岗，发电厂、枢纽中心、船闸中心等水工管理岗 广西大藤峡水利枢纽开发有限责任公司2026年秋季校园招聘公告一、公司简介广西大藤峡水利枢纽开发有限责任公司是由水利部、广西壮族自治区、广东省共同出资组建的大型国有企业，负责大藤峡水利枢纽工程的建设、运",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -4975,7 +4969,7 @@
       "summary": "湖南省水利水电勘测设计规划研究总院有限公司2027年校招 湖南省水利水电勘测设计规划研究总院有限公司2027年度校园招聘公告湖南省水利水电勘测设计规划研究总院有限公司始建于1949年，是集工程规划、勘测、设计、科研、咨询、检测与监测及工程总承包、工程监理等于",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -7196,7 +7190,7 @@
       "summary": "水润新程智启华章-中国水务2027届校园招聘 水润新程，智启华章-中国水务2027届校园招聘中国水务投资集团有限公司（简称“中国水务”）是2005年由水利部综合事业局联合中国电力建设集团有限公司等投资人战略重组的国家级水务环保投资和运营管理公司。",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -7452,7 +7446,7 @@
       "summary": "行业：建筑业；规模：500-1000人；专业：土木工程，给排水科学与工程，道路桥梁与渡河工程，水利水电工程，港口航道与海岸工程，水务工程，测绘工程；亮点：绩效奖金 岗位晋升 交通补助 餐补 包吃包住",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -7715,7 +7709,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：机器人工程，电气工程及其自动化，机械电子工程，土木工程，土木水利，城市地下空间工程，工程管理；亮点：绩效奖金 岗前培训 岗位晋升 带薪年假 包吃包住",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -7747,7 +7741,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：土木工程，土木水利，城市地下空间工程，建筑环境与能源应用工程；亮点：绩效奖金 岗前培训 岗位晋升 带薪年假 包吃包住",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -7844,7 +7838,7 @@
       "summary": "行业：建筑业；规模：10000人以上；专业：力学，土木工程，土木水利，工程力学，桥梁与隧道工程，测绘工程；亮点：绩效奖金 带薪年假 岗前培训 健康体检 岗位晋升",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -8274,6 +8268,103 @@
       "isNewToday": true
     },
     {
+      "id": "52c7ef42cab8ea",
+      "company": "厦门海辰储能科技股份有限公司",
+      "role": "HRBP-研发（深圳）",
+      "tier": "B",
+      "score": 59,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "广东",
+      "region": "珠三角/华南",
+      "education": "不限",
+      "salary": "面议/详见公告",
+      "major": "不限专业",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/NHsKfLmuZ4d4WiGLS5Lz61/detail.html",
+      "reasons": [
+        "专业命中：储能"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：智联招聘；专业要求：不限专业；招聘人数：若干",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "8b1c2acf302870",
+      "company": "浙江振非新能源科技有限公司",
+      "role": "实习生",
+      "tier": "B",
+      "score": 59,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": true,
+      "city": "浙江",
+      "region": "长三角",
+      "education": "不限",
+      "salary": "4-6K/月",
+      "major": "不限",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/AjSG6EQy95hbBBGzhkNKao/detail.html",
+      "reasons": [
+        "专业命中：新能源",
+        "实习机会（可争取转正/补经历）"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：黑龙江东方学院；专业要求：不限；招聘人数：2",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "aa045088790bd4",
+      "company": "浙江振非新能源科技有限公司",
+      "role": "运维工程师",
+      "tier": "B",
+      "score": 59,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "浙江",
+      "region": "长三角",
+      "education": "不限",
+      "salary": "12-20K/月",
+      "major": "不限",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/PBDtSdu7oHqgDB1JHETKmz/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：黑龙江东方学院；专业要求：不限；招聘人数：10",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
       "id": "095d6a4d1a0dc5",
       "company": "一览电力新能源猎头",
       "role": "综合能源两广开发总监（国企正编）",
@@ -8332,6 +8423,70 @@
       ],
       "risks": [],
       "summary": "高校就业来源：一览英才；专业要求：详见官网；招聘人数：1",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "e0f98e52647a7f",
+      "company": "北京水务投资集团有限公司",
+      "role": "管理岗位",
+      "tier": "B",
+      "score": 59,
+      "track": "水利/水文地质",
+      "orgType": "省市国企/设计地勘院",
+      "isIntern": false,
+      "city": "北京",
+      "region": "京津/华北",
+      "education": "本科及以上",
+      "salary": "?-99.9K/月",
+      "major": "详见公告",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/QQ2p14RbFUFXLVZy6bRfbD/detail.html",
+      "reasons": [
+        "专业命中：水务"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：北京农学院；专业要求：详见官网；招聘人数：若干",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "7d1410558649ee",
+      "company": "新疆水发水务集团",
+      "role": "管理岗位",
+      "tier": "B",
+      "score": 59,
+      "track": "水利/水文地质",
+      "orgType": "省市国企/设计地勘院",
+      "isIntern": false,
+      "city": "四川",
+      "region": "成渝/西南",
+      "education": "本科及以上",
+      "salary": "?-99.9K/月",
+      "major": "详见公告",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/J7SkLpjkYnF7ConaYBdQ74/detail.html",
+      "reasons": [
+        "专业命中：水务"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：北京农学院；专业要求：详见官网；招聘人数：若干",
       "announcementOnly": false,
       "firstSeen": "2026-12-30",
       "lastSeen": "2026-12-30",
@@ -8498,6 +8653,38 @@
       "isNewToday": true
     },
     {
+      "id": "201eafc9146841",
+      "company": "南方电网储能股份有限公司",
+      "role": "南方电网储能股份有限公司2027年提前批校园招聘简章（专业技术岗）",
+      "tier": "B",
+      "score": 59,
+      "track": "储能/新能源",
+      "orgType": "央企/央企院所",
+      "isIntern": false,
+      "city": "广州市,南宁市,海口市,黔西南布依族苗族自治州,",
+      "region": "珠三角/华南",
+      "education": "本科及以上",
+      "salary": "详见简章",
+      "major": "不限专业",
+      "publishDate": "2026-12-29",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "云就业高校招聘简章",
+      "sourceKey": "bysjy",
+      "url": "https://ncwu.bysjy.com.cn/detail/online?id=3654193",
+      "reasons": [
+        "专业命中：储能"
+      ],
+      "risks": [],
+      "summary": "专业技术岗 一、公司简介南方电网储能股份有限公司（简称“南网储能”，证券代码600995）是中国南方电网有限责任公司的控股子公司，于2022年9月重组上市，本部位于广东省广州市，分子公司覆盖广东、广西、云南、贵州",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
       "id": "b6f1b54284368b",
       "company": "北汽福田汽车股份有限公司",
       "role": "新能源研发工程师",
@@ -8525,6 +8712,38 @@
       ],
       "risks": [],
       "summary": "高校就业来源：湖南劳动人事职业学院；专业要求：电子信息类，车辆工程，能源与资源工程，材料类，机械工程，计算机类；招聘人数：10",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "160f614e05e129",
+      "company": "厦门海辰储能科技股份有限公司",
+      "role": "HRBP-运营",
+      "tier": "B",
+      "score": 56,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "福建",
+      "region": "沿海/东北",
+      "education": "不限",
+      "salary": "面议/详见公告",
+      "major": "不限专业",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/D7kEzyXAEHkxZugecgLS9d/detail.html",
+      "reasons": [
+        "专业命中：储能"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：智联招聘；专业要求：不限专业；招聘人数：若干",
       "announcementOnly": false,
       "firstSeen": "2026-12-30",
       "lastSeen": "2026-12-30",
@@ -8660,6 +8879,38 @@
       "isNewToday": true
     },
     {
+      "id": "12b09f31dab27d",
+      "company": "北京新能源汽车股份有限公司北京分公司",
+      "role": "操作岗",
+      "tier": "B",
+      "score": 55,
+      "track": "储能/新能源",
+      "orgType": "省市国企/设计地勘院",
+      "isIntern": false,
+      "city": "北京",
+      "region": "京津/华北",
+      "education": "专科及以上",
+      "salary": "5-7K/月",
+      "major": "不限专业",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/13DXdTFuwwWMoyYNBdvgfm/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：石家庄信息工程职业学院；专业要求：不限专业；招聘人数：30",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
       "id": "302f624fbaa046",
       "company": "宁国时代新能源有限公司",
       "role": "生产储备",
@@ -8692,6 +8943,262 @@
       "isNewToday": true
     },
     {
+      "id": "e99fa4c57509ee",
+      "company": "晋能控股煤业集团有限公司晋华宫矿",
+      "role": "采矿工程师",
+      "tier": "B",
+      "score": 53,
+      "track": "矿山/地勘/地灾",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "山西",
+      "region": "京津/华北",
+      "education": "本科及以上",
+      "salary": "4-5K/月",
+      "major": "不限",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/9LRhST6374UL4Lo9MKmzRg/detail.html",
+      "reasons": [
+        "专业命中：采矿"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：山西晋中理工学院；专业要求：不限；招聘人数：6",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "c01a27f5eb15f6",
+      "company": "中溶新能源（可克达拉）有限公司",
+      "role": "乙醇车间副班长",
+      "tier": "B",
+      "score": 52,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "新疆",
+      "region": "全国/多地",
+      "education": "专科及以上",
+      "salary": "6-10K/月",
+      "major": "化学工程与工艺,安全工程,应用化工技术",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/9hcfLdsemB3MrBJpcUQih3/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：可克达拉职业技术学院；专业要求：化学工程与工艺,安全工程,应用化工技术；招聘人数：6",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "45d979bac0f50c",
+      "company": "中溶新能源（可克达拉）有限公司",
+      "role": "化工运行岗",
+      "tier": "B",
+      "score": 52,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "新疆",
+      "region": "全国/多地",
+      "education": "专科及以上",
+      "salary": "6-7K/月",
+      "major": "化学工程与工艺,应用化学,化工技术",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/GLQXmLk9tuKYNiwPzuRxKd/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：可克达拉职业技术学院；专业要求：化学工程与工艺,应用化学,化工技术；招聘人数：100",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "0f7a57aabf7d11",
+      "company": "中溶新能源（可克达拉）有限公司",
+      "role": "气化班长/副班长",
+      "tier": "B",
+      "score": 52,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "新疆",
+      "region": "全国/多地",
+      "education": "专科及以上",
+      "salary": "8-12K/月",
+      "major": "化学工程与工艺,化工工艺,应用化工技术",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/KijnTsWfP44RSJhWySCLxX/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：可克达拉职业技术学院；专业要求：化学工程与工艺,化工工艺,应用化工技术；招聘人数：6",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "cee06c1cf04028",
+      "company": "中创新航新能源（厦门）有限公司",
+      "role": "技术员",
+      "tier": "B",
+      "score": 52,
+      "track": "储能/新能源",
+      "orgType": "省市国企/设计地勘院",
+      "isIntern": false,
+      "city": "福建",
+      "region": "沿海/东北",
+      "education": "专科及以上",
+      "salary": "5-6K/月",
+      "major": "软件技术",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/43tEAXdCPbTTEjX9dPZART/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：漳州科技职业学院；专业要求：软件技术；招聘人数：5",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "523709fbaa8bf1",
+      "company": "宁德时代新能源科技股份有限公司",
+      "role": "测试验证技术员",
+      "tier": "B",
+      "score": 52,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "福建",
+      "region": "沿海/东北",
+      "education": "专科及以上",
+      "salary": "面议/详见公告",
+      "major": "软件技术",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/47LHm6e49aKTGaFV6ffdWn/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：漳州科技职业学院；专业要求：软件技术；招聘人数：若干",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "202bc6dec1837c",
+      "company": "中创新航新能源（厦门）有限公司",
+      "role": "电气设备操作（储备技术员）",
+      "tier": "B",
+      "score": 52,
+      "track": "储能/新能源",
+      "orgType": "省市国企/设计地勘院",
+      "isIntern": false,
+      "city": "福建",
+      "region": "沿海/东北",
+      "education": "专科及以上",
+      "salary": "6-7K/月",
+      "major": "软件技术",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/8sGfx5GdNQtQ6gneKqr1vu/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：漳州科技职业学院；专业要求：软件技术；招聘人数：15",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "8dd12e2394741a",
+      "company": "宁德时代新能源科技股份有限公司",
+      "role": "IT服务技术员（GIC）",
+      "tier": "B",
+      "score": 52,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "福建",
+      "region": "沿海/东北",
+      "education": "专科及以上",
+      "salary": "面议/详见公告",
+      "major": "软件技术",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/H8bAkbq83rDxVhHdfvnHZp/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：漳州科技职业学院；专业要求：软件技术；招聘人数：若干",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
       "id": "ee578eb697ec5e",
       "company": "山西瑞跃新能源有限公司",
       "role": "机械装配技师",
@@ -8718,6 +9225,38 @@
       ],
       "risks": [],
       "summary": "高校就业来源：山西管理职业学院；专业要求：电力工程及自动化；招聘人数：50",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "d51f636cb3ace1",
+      "company": "辽宁宏图创展测绘勘察有限公司",
+      "role": "航测采集制图师",
+      "tier": "B",
+      "score": 52,
+      "track": "矿山/地勘/地灾",
+      "orgType": "省市国企/设计地勘院",
+      "isIntern": false,
+      "city": "辽宁",
+      "region": "沿海/东北",
+      "education": "专科及以上",
+      "salary": "4-6K/月",
+      "major": "不限",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/N6EoeYH22NAfjG65UhFFTk/detail.html",
+      "reasons": [
+        "专业命中：勘察"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：黑龙江东方学院；专业要求：不限；招聘人数：20",
       "announcementOnly": false,
       "firstSeen": "2026-12-30",
       "lastSeen": "2026-12-30",
@@ -8820,6 +9359,38 @@
       "isNewToday": true
     },
     {
+      "id": "4971eb5ff75f85",
+      "company": "中国社会科学院大学就业指导中心",
+      "role": "水利部派驻流域管理机构（黄河水利委员会）所属事业单位2027年公开招聘工作人员公告（第一批）",
+      "tier": "B",
+      "score": 50,
+      "track": "水利/水文地质",
+      "orgType": "事业单位/科研院所",
+      "isIntern": false,
+      "city": "全国",
+      "region": "全国/多地",
+      "education": "不限",
+      "salary": "面议/详见公告",
+      "major": "详见公告",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/BuMFf6xUNLJvQAdopN8Snf/detail.html",
+      "reasons": [
+        "专业命中：水利"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：中国社会科学院大学；专业要求：详见官网；招聘人数：若干",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
       "id": "6443c3398cfc41",
       "company": "山东能源集团建工集团有限公司",
       "role": "采矿工程师",
@@ -8910,6 +9481,134 @@
       ],
       "risks": [],
       "summary": "高校就业来源：湖南理工职业技术学院；专业要求：机械设计制造及其自动化，电气工程及其自动化，采矿工程；招聘人数：7",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "d0ec5adef7cd1b",
+      "company": "珠海富山爱旭太阳能科技有限公司",
+      "role": "光伏新能源设备操作技工",
+      "tier": "B",
+      "score": 49,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "广东",
+      "region": "珠三角/华南",
+      "education": "专科及以上",
+      "salary": "6-8K/月",
+      "major": "自动化类,机电设备类",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/RuTmDhLiNRdXVr531PzoQf/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：江西机电职业技术学院；专业要求：自动化类,机电设备类；招聘人数：100",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "84631e3e6a1d4f",
+      "company": "安庆市皖江高级中学",
+      "role": "新能源汽车专业实践课老师",
+      "tier": "B",
+      "score": 49,
+      "track": "储能/新能源",
+      "orgType": "省市国企/设计地勘院",
+      "isIntern": false,
+      "city": "安徽",
+      "region": "长三角",
+      "education": "专科及以上",
+      "salary": "5-8K/月",
+      "major": "新能源汽车工程,新能源汽车工程技术,城市轨道交通机电技术",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/7h16j9n5x1MdfT9GowbDyR/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：安徽国防科技职业学院；专业要求：新能源汽车工程,新能源汽车工程技术,城市轨道交通机电技术；招聘人数：1",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "d99ac5084fa85d",
+      "company": "鑫融（河北）信息技术有限公司",
+      "role": "新能源风电光伏运维人员",
+      "tier": "B",
+      "score": 49,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "河北",
+      "region": "京津/华北",
+      "education": "专科及以上",
+      "salary": "6-9K/月",
+      "major": "【专科】机电一体化技术,【专科】机械制造及自动化,【专科】数控技术,【专科】电气自动化技术,【专科】工业机器人技术,【专科】无人机应用技术",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/BwJvW31uqy8CbrQTxP2W32/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：石家庄信息工程职业学院；专业要求：【专科】机电一体化技术,【专科】机械制造及自动化,【专科】数控技术,【专科】电气自动化技术,【专科】工业机器人技术,【专科】无人机应用技术；招聘人数：5",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "6ccf53da372ed6",
+      "company": "上海铁大建设工程质量检测有限公司",
+      "role": "变形全自动监测人员、测绘人员",
+      "tier": "B",
+      "score": 46,
+      "track": "矿山/地勘/地灾",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "全国",
+      "region": "全国/多地",
+      "education": "专科及以上",
+      "salary": "3-3K/月",
+      "major": "工程测量、地理、地质、摄影测量、遥感、地图制图、地理信息、地籍测绘、测绘工程、矿山测量、海洋测绘、导航工程、土地管理、地理国情监测",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/Us5aSuTQSH9Gr4vBoVQMka/detail.html",
+      "reasons": [
+        "专业命中：矿山"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：教育部24365；专业要求：工程测量、地理、地质、摄影测量、遥感、地图制图、地理信息、地籍测绘、测绘工程、矿山测量、海洋测绘、导航工程、土地管理、地理国情监测；招聘人数：10",
       "announcementOnly": false,
       "firstSeen": "2026-12-30",
       "lastSeen": "2026-12-30",
@@ -10583,7 +11282,39 @@
       "summary": "集控值班员 山东能源集团新能源集团有限公司2027年技能操作岗位招聘简章 一、单位简介山东能源集团新能源集团有限公司是山东能源集团为落实国家构建新型能源体系、推动新能源高质量发展战略，响应山东省委省政府关于深化专",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
+      "isNewToday": false
+    },
+    {
+      "id": "af828921192dd4",
+      "company": "中国水利水电第六工程局有限公司",
+      "role": "2027届校招生",
+      "tier": "B",
+      "score": 64,
+      "track": "水利/水文地质",
+      "orgType": "省市国企/设计地勘院",
+      "isIntern": false,
+      "city": "全国",
+      "region": "全国/多地",
+      "education": "本科及以上",
+      "salary": "6K-8K/月",
+      "major": "电气工程及其自动化，能源动力，土木水利，水利工程，水利水电工程，测绘工程，能源动力，会计",
+      "publishDate": "2026-11-19",
+      "deadline": "2027-01-19",
+      "daysLeft": 20,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "云就业全国高校联盟",
+      "sourceKey": "bysjy",
+      "url": "https://ncwu.bysjy.com.cn/detail/job?id=2580112",
+      "reasons": [
+        "专业命中：水利、土木水利"
+      ],
+      "risks": [],
+      "summary": "行业：水利、环境和公共设施管理业；规模：5000-10000人；专业：电气工程及其自动化，能源动力，土木水利，水利工程，水利水电工程，测绘工程，能源动力，会计；亮点：绩效奖金 岗前培训 岗位晋升 包吃包住 带薪年假",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -11560,7 +12291,7 @@
       "summary": "行业：电力、热力、燃气及水生产和供应业；规模：150-500人；专业：计算机科学与技术，计算机科学与技术，信息工程，微电子科学与工程，通信工程；亮点：年底双薪 绩效奖金 带薪年假 健康体检 节日礼物",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -11593,7 +12324,7 @@
       "summary": "行业：电力、热力、燃气及水生产和供应业；规模：150-500人；专业：计算机科学与技术，数学与应用数学，统计学，信息工程，微电子科学与工程，通信工程；亮点：年底双薪 绩效奖金 节日礼物 健康体检 带薪年假",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -11862,7 +12593,7 @@
       "summary": "行业：水利、环境和公共设施管理业；规模：150-500人；专业：网络空间安全；亮点：绩效奖金 包吃包住 岗位晋升 带薪年假 学费返还",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -11895,7 +12626,7 @@
       "summary": "行业：水利、环境和公共设施管理业；规模：150-500人；专业：机械工程，能源动力，控制科学与工程；亮点：",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -11928,7 +12659,7 @@
       "summary": "行业：水利、环境和公共设施管理业；规模：150-500人；专业：电气工程；亮点：绩效奖金 包吃包住 岗位晋升 带薪年假 学费返还",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -11961,7 +12692,7 @@
       "summary": "行业：水利、环境和公共设施管理业；规模：150-500人；专业：法学；亮点：绩效奖金 岗位晋升 带薪年假 包吃包住 学费返还",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -14166,7 +14897,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：供热、供燃气、通风及空调工程，力学，土木工程，土木水利，市政工程(含给排水等)，建筑环境与能源应用工程，给排水科学与工程，防灾减灾工程及防护工程；亮点：六险二金 央企平台 项目津贴 带薪年假 定制工装",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -14199,6 +14930,38 @@
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
       "lastSeen": "2026-12-28",
+      "isNewToday": false
+    },
+    {
+      "id": "85c165ca60a4b4",
+      "company": "龙华电力新能源（辽宁）有限公司",
+      "role": "陆上风电运检工程师",
+      "tier": "B",
+      "score": 60,
+      "track": "储能/新能源",
+      "orgType": "央企/央企院所",
+      "isIntern": false,
+      "city": "辽宁",
+      "region": "沿海/东北",
+      "education": "专科及以上",
+      "salary": "6-9K/月",
+      "major": "机械类,机械电子工程,热能与动力工程,新能源发电工程类,新能源工程,电力技术类,电力工程及自动化,储能材料工程技术",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/NiWDDrgEUhLoLN1DFDP8BE/detail.html",
+      "reasons": [
+        "专业命中：储能、新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：黑龙江东方学院；专业要求：机械类,机械电子工程,热能与动力工程,新能源发电工程类,新能源工程,电力技术类,电力工程及自动化,储能材料工程技术；招聘人数：20",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -21857,7 +22620,7 @@
       "summary": "行业：租赁和商务服务业；规模：10000人以上；专业：不限专业；亮点：",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -23116,7 +23879,7 @@
       "summary": "行业：建筑业；规模：5000-10000人；专业：机械工程，土木工程，土木水利，安全科学与工程，工程管理，建筑环境与能源应用工程，安全工程，安全科学与工程；亮点：绩效奖金 岗位晋升 健康体检",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -23148,7 +23911,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：安全工程，土木工程，土木水利，电气工程及其自动化，机械设计制造及其自动化；亮点：绩效奖金 节日礼物 岗位晋升 带薪年假",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -24679,7 +25442,7 @@
       "summary": "行业：科学研究和技术服务业；规模：1000-5000人；专业：电力工程及自动化，建筑设计，城乡规划，工程造价，市政工程类，给排水工程，道路运输类，道路与桥梁工程；亮点：",
       "announcementOnly": false,
       "firstSeen": "2026-12-19",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -25281,38 +26044,6 @@
       "isNewToday": false
     },
     {
-      "id": "24fbe14beb8365",
-      "company": "广东广业云硫矿业有限公司",
-      "role": "采矿技术管理",
-      "tier": "B",
-      "score": 56,
-      "track": "矿山/地勘/地灾",
-      "orgType": "科技企业/民企/咨询",
-      "isIntern": false,
-      "city": "全国",
-      "region": "全国/多地",
-      "education": "本科及以上",
-      "salary": "7-9K/月",
-      "major": "采矿工程",
-      "publishDate": "2026-12-29",
-      "deadline": "",
-      "daysLeft": null,
-      "englishRisk": "none",
-      "travelRisk": "low",
-      "source": "国家24365大学生就业平台",
-      "sourceKey": "ncss",
-      "url": "https://www.ncss.cn/student/jobs/W1g5xineDrJGrFm5kezp6L/detail.html",
-      "reasons": [
-        "专业命中：采矿"
-      ],
-      "risks": [],
-      "summary": "高校就业来源：陕西省教育厅；专业要求：采矿工程；招聘人数：2",
-      "announcementOnly": false,
-      "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-30",
-      "isNewToday": false
-    },
-    {
       "id": "5825636eb60d77",
       "company": "中冶（上海）钢结构科技有限公司",
       "role": "工程管理岗【2026届校招】",
@@ -25405,6 +26136,38 @@
       "summary": "高校就业来源：南宁职业技术大学；专业要求：自动化类，智能装备与系统，工业智能；招聘人数：1",
       "announcementOnly": false,
       "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
+      "isNewToday": false
+    },
+    {
+      "id": "24fbe14beb8365",
+      "company": "广东广业云硫矿业有限公司",
+      "role": "采矿技术管理",
+      "tier": "B",
+      "score": 56,
+      "track": "矿山/地勘/地灾",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "全国",
+      "region": "全国/多地",
+      "education": "本科及以上",
+      "salary": "7-9K/月",
+      "major": "采矿工程",
+      "publishDate": "2026-12-29",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/W1g5xineDrJGrFm5kezp6L/detail.html",
+      "reasons": [
+        "专业命中：采矿"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：陕西省教育厅；专业要求：采矿工程；招聘人数：2",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-26",
       "lastSeen": "2026-12-30",
       "isNewToday": false
     },
@@ -25761,38 +26524,6 @@
       "isNewToday": false
     },
     {
-      "id": "af828921192dd4",
-      "company": "中国水利水电第六工程局有限公司",
-      "role": "2027届校招生",
-      "tier": "B",
-      "score": 56,
-      "track": "水利/水文地质",
-      "orgType": "省市国企/设计地勘院",
-      "isIntern": false,
-      "city": "黑龙江",
-      "region": "全国/多地",
-      "education": "本科及以上",
-      "salary": "6-8K/月",
-      "major": "详见公告",
-      "publishDate": "2026-12-28",
-      "deadline": "",
-      "daysLeft": null,
-      "englishRisk": "none",
-      "travelRisk": "low",
-      "source": "国家24365大学生就业平台",
-      "sourceKey": "ncss",
-      "url": "https://www.ncss.cn/student/jobs/45sCPwuaNGvr6p6Ak4daQ4/detail.html",
-      "reasons": [
-        "专业命中：水利"
-      ],
-      "risks": [],
-      "summary": "高校就业来源：黑龙江科技大学；专业要求：详见官网；招聘人数：10",
-      "announcementOnly": false,
-      "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-30",
-      "isNewToday": false
-    },
-    {
       "id": "7e47af68dba281",
       "company": "中国水利水电第七工程局有限公司",
       "role": "工程管理岗",
@@ -25921,70 +26652,6 @@
       "isNewToday": false
     },
     {
-      "id": "927208bbe17cdf",
-      "company": "厦门海辰储能科技股份有限公司",
-      "role": "消防技术员",
-      "tier": "B",
-      "score": 56,
-      "track": "储能/新能源",
-      "orgType": "科技企业/民企/咨询",
-      "isIntern": false,
-      "city": "福建",
-      "region": "沿海/东北",
-      "education": "不限",
-      "salary": "面议/详见公告",
-      "major": "不限专业",
-      "publishDate": "2026-12-28",
-      "deadline": "",
-      "daysLeft": null,
-      "englishRisk": "none",
-      "travelRisk": "low",
-      "source": "国家24365大学生就业平台",
-      "sourceKey": "ncss",
-      "url": "https://www.ncss.cn/student/jobs/TgAK2LN6Np3b323kBFameY/detail.html",
-      "reasons": [
-        "专业命中：储能"
-      ],
-      "risks": [],
-      "summary": "高校就业来源：智联招聘；专业要求：不限专业；招聘人数：若干",
-      "announcementOnly": false,
-      "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-30",
-      "isNewToday": false
-    },
-    {
-      "id": "30f3c0effab868",
-      "company": "厦门海辰储能科技股份有限公司",
-      "role": "环保技术员",
-      "tier": "B",
-      "score": 56,
-      "track": "储能/新能源",
-      "orgType": "科技企业/民企/咨询",
-      "isIntern": false,
-      "city": "福建",
-      "region": "沿海/东北",
-      "education": "不限",
-      "salary": "面议/详见公告",
-      "major": "不限专业",
-      "publishDate": "2026-12-28",
-      "deadline": "",
-      "daysLeft": null,
-      "englishRisk": "none",
-      "travelRisk": "low",
-      "source": "国家24365大学生就业平台",
-      "sourceKey": "ncss",
-      "url": "https://www.ncss.cn/student/jobs/UH77dET5gD6Hbw8twn8M93/detail.html",
-      "reasons": [
-        "专业命中：储能"
-      ],
-      "risks": [],
-      "summary": "高校就业来源：智联招聘；专业要求：不限专业；招聘人数：若干",
-      "announcementOnly": false,
-      "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-30",
-      "isNewToday": false
-    },
-    {
       "id": "6240a9de65fb87",
       "company": "黑龙江龙煤鸡西矿业有限责任公司",
       "role": "采矿技术人员",
@@ -26045,6 +26712,70 @@
       "summary": "高校就业来源：黑龙江工业学院；专业要求：土木工程；招聘人数：20",
       "announcementOnly": false,
       "firstSeen": "2026-12-28",
+      "lastSeen": "2026-12-30",
+      "isNewToday": false
+    },
+    {
+      "id": "927208bbe17cdf",
+      "company": "厦门海辰储能科技股份有限公司",
+      "role": "消防技术员",
+      "tier": "B",
+      "score": 56,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "福建",
+      "region": "沿海/东北",
+      "education": "不限",
+      "salary": "面议/详见公告",
+      "major": "不限专业",
+      "publishDate": "2026-12-28",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/TgAK2LN6Np3b323kBFameY/detail.html",
+      "reasons": [
+        "专业命中：储能"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：智联招聘；专业要求：不限专业；招聘人数：若干",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-30",
+      "isNewToday": false
+    },
+    {
+      "id": "30f3c0effab868",
+      "company": "厦门海辰储能科技股份有限公司",
+      "role": "环保技术员",
+      "tier": "B",
+      "score": 56,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "福建",
+      "region": "沿海/东北",
+      "education": "不限",
+      "salary": "面议/详见公告",
+      "major": "不限专业",
+      "publishDate": "2026-12-28",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/UH77dET5gD6Hbw8twn8M93/detail.html",
+      "reasons": [
+        "专业命中：储能"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：智联招聘；专业要求：不限专业；招聘人数：若干",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-26",
       "lastSeen": "2026-12-30",
       "isNewToday": false
     },
@@ -27555,38 +28286,6 @@
       "isNewToday": false
     },
     {
-      "id": "85c165ca60a4b4",
-      "company": "龙华电力新能源（辽宁）有限公司",
-      "role": "陆上风电运检工程师",
-      "tier": "B",
-      "score": 56,
-      "track": "储能/新能源",
-      "orgType": "央企/央企院所",
-      "isIntern": false,
-      "city": "辽宁",
-      "region": "沿海/东北",
-      "education": "本科及以上",
-      "salary": "6-9K/月",
-      "major": "【本科】机械设计制造及其自动化,【本科】电气工程及其自动化,【本科】智能制造工程",
-      "publishDate": "2026-12-21",
-      "deadline": "",
-      "daysLeft": null,
-      "englishRisk": "none",
-      "travelRisk": "low",
-      "source": "国家24365大学生就业平台",
-      "sourceKey": "ncss",
-      "url": "https://www.ncss.cn/student/jobs/HSL8Y7E2fGeBeGv442a7to/detail.html",
-      "reasons": [
-        "专业命中：新能源"
-      ],
-      "risks": [],
-      "summary": "高校就业来源：邯郸学院；专业要求：【本科】机械设计制造及其自动化,【本科】电气工程及其自动化,【本科】智能制造工程；招聘人数：20",
-      "announcementOnly": false,
-      "firstSeen": "2026-12-21",
-      "lastSeen": "2026-12-21",
-      "isNewToday": false
-    },
-    {
       "id": "1b46fbcee85388",
       "company": "龙华电力新能源（辽宁）有限公司",
       "role": "海上风电运检工程师",
@@ -28285,7 +28984,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：土木工程，工程管理；亮点：岗前培训 岗位晋升 包吃包住 带薪年假 绩效奖金",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -28917,7 +29616,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：俄语，阿拉伯语；亮点：",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -28949,7 +29648,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：安全工程；亮点：",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -28981,7 +29680,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：哲学，汉语言文学；亮点：",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -29013,7 +29712,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：水利水电工程，道路桥梁工程，土木工程；亮点：",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -29045,7 +29744,7 @@
       "summary": "行业：建筑业；规模：500-1000人；专业：安全类，安全工程技术，应急管理，土木工程，工程造价，工程管理；亮点：绩效奖金 岗前培训 带薪年假 健康体检 包吃包住",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -29077,7 +29776,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：能源与动力工程，土木工程，电气工程，自动化，机械工程，机械设计制造及其自动化，测控技术与仪器；亮点：",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -29708,7 +30407,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：不限专业；亮点：",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -29740,7 +30439,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：经济学类，经济统计学，国际经济与贸易，经济工程，经济与金融，金融审计；亮点：健康体检 绩效奖金 带薪年假 餐补 岗位晋升",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -29772,7 +30471,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：经济学类，国际经济与贸易，财政学，商务经济学，贸易经济，投资学，金融学类，经济与贸易类；亮点：",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -29867,7 +30566,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：土木工程，工程管理，能源与动力工程，能源动力，电气工程及其自动化，自动化，材料成型及控制工程；亮点：绩效奖金 岗前培训 节日礼物 岗位晋升 健康体检",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -29899,7 +30598,7 @@
       "summary": "行业：电力、热力、燃气及水生产和供应业；规模：少于50人；专业：控制工程，电气工程，电气工程及其自动化，自动化，动力工程及工程热物理，能源与动力工程，能源动力；亮点：岗位晋升 免费班车 绩效奖金 岗前培训",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -30089,6 +30788,38 @@
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
       "lastSeen": "2026-12-18",
+      "isNewToday": false
+    },
+    {
+      "id": "ce546c84589b0c",
+      "company": "深圳市涂虎新能源汽车连锁服务有限公司",
+      "role": "汽车美容维修",
+      "tier": "B",
+      "score": 55,
+      "track": "储能/新能源",
+      "orgType": "省市国企/设计地勘院",
+      "isIntern": false,
+      "city": "广东",
+      "region": "珠三角/华南",
+      "education": "专科及以上",
+      "salary": "3-5K/月",
+      "major": "不限专业",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/H1d4JHdve8E9xg9k9zNGov/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：广西电力职业技术学院；专业要求：不限专业；招聘人数：30",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -31374,38 +32105,6 @@
       "isNewToday": false
     },
     {
-      "id": "ce546c84589b0c",
-      "company": "深圳市涂虎新能源汽车连锁服务有限公司",
-      "role": "汽车美容维修",
-      "tier": "B",
-      "score": 55,
-      "track": "储能/新能源",
-      "orgType": "省市国企/设计地勘院",
-      "isIntern": false,
-      "city": "广东",
-      "region": "珠三角/华南",
-      "education": "专科及以上",
-      "salary": "3-5K/月",
-      "major": "不限专业",
-      "publishDate": "2026-12-22",
-      "deadline": "",
-      "daysLeft": null,
-      "englishRisk": "none",
-      "travelRisk": "low",
-      "source": "国家24365大学生就业平台",
-      "sourceKey": "ncss",
-      "url": "https://www.ncss.cn/student/jobs/N7CTN2G2He5tsrmWewjp6g/detail.html",
-      "reasons": [
-        "专业命中：新能源"
-      ],
-      "risks": [],
-      "summary": "高校就业来源：广西幼儿师范高等专科学校；专业要求：不限专业；招聘人数：30",
-      "announcementOnly": false,
-      "firstSeen": "2026-12-22",
-      "lastSeen": "2026-12-22",
-      "isNewToday": false
-    },
-    {
       "id": "c0ed8a3b6f06ad",
       "company": "湖南众拓新能源科技有限公司",
       "role": "新媒体专员",
@@ -31883,7 +32582,7 @@
       "summary": "行业：电力、热力、燃气及水生产和供应业；规模：5000-10000人；专业：经济学类，工程造价，土木工程，电力技术类；亮点：",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -31915,7 +32614,7 @@
       "summary": "行业：建筑业；规模：500-1000人；专业：力学类，土木类，工程力学；亮点：包吃包住 带薪年假 绩效奖金",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -33649,7 +34348,7 @@
       "summary": "工程设计咨询 天津市政工程设计研究总院有限公司2027年校园招聘简章天津市政工程设计研究总院有限公司，始建于1949年10月18日，2021年完成转企改制，是新中国成立之后组建的首批市政设计单位之一，国内专业最齐全",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -37980,7 +38679,7 @@
       "summary": "专业工程师（给排水）岗-给排水科学与工程，专业工程师（电气）岗-电气工程及其自动化等，机械管理岗-机械设计制造及自动化等 筑梦的世界，壹步到位（电气类、材料、机械、安全、测绘岗位专项招聘）—中建三局一公司诚邀优秀学子加盟第一部分企业简介综合实力：中建三局一公司成立于1952年，是世界500强第17位中国建筑集团旗下三级法",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -38593,7 +39292,7 @@
       "summary": "行业：电力、热力、燃气及水生产和供应业；规模：5000-10000人；专业：会计学，计算机科学与技术，土木工程；亮点：",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -40572,7 +41271,7 @@
       "summary": "行业：建筑业；规模：1000-5000人；专业：可持续建筑工程，土木工程，机械设计制造及其自动化，新能源材料与器件，材料科学与工程，物流工程与管理；亮点：绩效奖金 岗前培训 节日礼物 岗位晋升 带薪年假 交通补助 餐补 房补 包吃包住 健康体检",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -40794,7 +41493,7 @@
       "summary": "行业：制造业；规模：5000-10000人；专业：动力工程，动力工程及工程热物理，新能源材料与器件，新能源科学与工程，能源与动力工程；亮点：岗位晋升 带薪年假 餐补 免费班车 岗前培训",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -40991,6 +41690,38 @@
       "isNewToday": false
     },
     {
+      "id": "676528352795f7",
+      "company": "合肥中科信息工程技工学校",
+      "role": "新能源汽车实践课教师",
+      "tier": "B",
+      "score": 49,
+      "track": "储能/新能源",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "安徽",
+      "region": "长三角",
+      "education": "专科及以上",
+      "salary": "面议/详见公告",
+      "major": "详见公告",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/D8w3HztmtjupdyMoB7869C/detail.html",
+      "reasons": [
+        "专业命中：新能源"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：安徽国防科技职业学院；专业要求：详见官网；招聘人数：2",
+      "announcementOnly": false,
+      "firstSeen": "2026-12-28",
+      "lastSeen": "2026-12-30",
+      "isNewToday": false
+    },
+    {
       "id": "fc13d519275eda",
       "company": "远景能源有限公司",
       "role": "储能调试工程师",
@@ -41082,38 +41813,6 @@
       ],
       "risks": [],
       "summary": "高校就业来源：合肥共达职业技术学院；专业要求：详见官网；招聘人数：5",
-      "announcementOnly": false,
-      "firstSeen": "2026-12-28",
-      "lastSeen": "2026-12-28",
-      "isNewToday": false
-    },
-    {
-      "id": "676528352795f7",
-      "company": "合肥中科信息工程技工学校",
-      "role": "新能源汽车实践课教师",
-      "tier": "B",
-      "score": 49,
-      "track": "储能/新能源",
-      "orgType": "科技企业/民企/咨询",
-      "isIntern": false,
-      "city": "安徽",
-      "region": "长三角",
-      "education": "专科及以上",
-      "salary": "面议/详见公告",
-      "major": "详见公告",
-      "publishDate": "2026-12-28",
-      "deadline": "",
-      "daysLeft": null,
-      "englishRisk": "none",
-      "travelRisk": "low",
-      "source": "国家24365大学生就业平台",
-      "sourceKey": "ncss",
-      "url": "https://www.ncss.cn/student/jobs/PKBJf8rYGF2KKfLAj2aqm9/detail.html",
-      "reasons": [
-        "专业命中：新能源"
-      ],
-      "risks": [],
-      "summary": "高校就业来源：合肥共达职业技术学院；专业要求：详见官网；招聘人数：2",
       "announcementOnly": false,
       "firstSeen": "2026-12-28",
       "lastSeen": "2026-12-28",
@@ -41823,7 +42522,7 @@
       "summary": "行业：制造业；规模：1000-5000人；专业：电力技术类，电力工程及自动化，热能与发电工程类，新能源发电工程类，机械设计制造及自动化，智能制造工程技术，机电设备类，电气工程及自动化；亮点：节日礼物 岗前培训 交通补助 绩效奖金",
       "announcementOnly": false,
       "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-29",
+      "lastSeen": "2026-12-30",
       "isNewToday": false
     },
     {
@@ -43905,6 +44604,41 @@
       ],
       "summary": "工作地点： 石家庄、雄安新区 学历要求： 硕士研究生及以上学历 专业要求： 地质工程、岩土工程 其他要求： 1、专业知识扎实，品学兼优，英语六级； 2、身体健康，有责任心，吃苦耐劳、团结协作意识强； 3、能够熟练使用与工程专业相关的应用软件和办公软件，有较强的表达和沟通能力，性格开朗； 4、有部队服役经历的，同等条件下优先考虑。",
       "announcementOnly": false,
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "isNewToday": true
+    },
+    {
+      "id": "8e0c1b8fa84d94",
+      "company": "陕西飞机工业有限责任公司",
+      "role": "陕西飞机工业有限责任公司招聘2026年社会成熟人才",
+      "tier": "C",
+      "score": 54,
+      "track": "水利/水文地质",
+      "orgType": "央企/央企院所",
+      "isIntern": false,
+      "city": "全国/多地",
+      "region": "全国/多地",
+      "education": "硕士及以上/详见公告",
+      "salary": "央企标准",
+      "major": "工程/能源/地质/水利/综合（见官网）",
+      "publishDate": "2026-12-30",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国务院国资委官网",
+      "sourceKey": "sasac",
+      "url": "http://www.sasac.gov.cn/n2588035/n2588325/n2588350/c36417350/content.html",
+      "reasons": [
+        "专业命中：水利",
+        "学历明确匹配硕士"
+      ],
+      "risks": [
+        "汇总/公告线索，请点击直达官网核对具体2027子岗位与截止日期"
+      ],
+      "summary": "国资委官网央企招聘公告：陕西飞机工业有限责任公司招聘2026年社会成熟人才",
+      "announcementOnly": true,
       "firstSeen": "2026-12-30",
       "lastSeen": "2026-12-30",
       "isNewToday": true
@@ -47125,6 +47859,66 @@
   ],
   "runLogs": [
     {
+      "runAtBj": "2026-12-30 13:30:35",
+      "durationSec": 51.5,
+      "rawFetched": 981,
+      "total": 1465,
+      "newToday": 36,
+      "tierA": 245,
+      "tierB": 1131,
+      "tierC": 89,
+      "wuhanCount": 19,
+      "internCount": 21,
+      "urgentCount": 36,
+      "noCet6HardCount": 1421,
+      "sources": [
+        {
+          "source": "国聘网（校招API×2页）",
+          "status": "ok",
+          "fetched": 572,
+          "errors": []
+        },
+        {
+          "source": "国家大学生就业服务平台（24365）",
+          "status": "ok",
+          "fetched": 333,
+          "errors": []
+        },
+        {
+          "source": "云就业全国高校联盟（岗位+简章）",
+          "status": "ok",
+          "fetched": 55,
+          "errors": []
+        },
+        {
+          "source": "水利部人事招聘考试平台",
+          "status": "ok",
+          "fetched": 0,
+          "errors": []
+        },
+        {
+          "source": "国务院国资委央企招聘栏",
+          "status": "ok",
+          "fetched": 21,
+          "errors": []
+        },
+        {
+          "source": "湖北省人事考试网（考公/事业编）",
+          "status": "ok",
+          "fetched": 6,
+          "errors": []
+        },
+        {
+          "source": "中国烟草人才招聘平台（湖北中烟/省局）",
+          "status": "failed",
+          "fetched": 0,
+          "errors": [
+            "The operation was aborted due to timeout"
+          ]
+        }
+      ]
+    },
+    {
       "runAtBj": "2026-12-30 03:21:56",
       "durationSec": 38,
       "rawFetched": 925,
@@ -48850,63 +49644,6 @@
             "jobs:地下: fetch failed",
             "onlines:地下: fetch failed",
             "jobs:隧道: fetch failed"
-          ]
-        },
-        {
-          "source": "水利部人事招聘考试平台",
-          "status": "ok",
-          "fetched": 0,
-          "errors": []
-        },
-        {
-          "source": "国务院国资委央企招聘栏",
-          "status": "ok",
-          "fetched": 23,
-          "errors": []
-        },
-        {
-          "source": "湖北省人事考试网（考公/事业编）",
-          "status": "failed",
-          "fetched": 0,
-          "errors": [
-            "fetch failed"
-          ]
-        }
-      ]
-    },
-    {
-      "runAtBj": "2026-12-19 14:54:43",
-      "durationSec": 39.3,
-      "rawFetched": 1036,
-      "total": 940,
-      "newToday": 120,
-      "tierA": 214,
-      "tierB": 644,
-      "tierC": 82,
-      "wuhanCount": 19,
-      "internCount": 7,
-      "urgentCount": 4,
-      "noCet6HardCount": 899,
-      "sources": [
-        {
-          "source": "国聘网（校招API×2页）",
-          "status": "ok",
-          "fetched": 579,
-          "errors": []
-        },
-        {
-          "source": "国家大学生就业服务平台（24365）",
-          "status": "ok",
-          "fetched": 363,
-          "errors": []
-        },
-        {
-          "source": "云就业全国高校联盟（岗位+简章）",
-          "status": "partial",
-          "fetched": 71,
-          "errors": [
-            "jobs:岩土: fetch failed",
-            "onlines:岩土: fetch failed"
           ]
         },
         {
