@@ -1,5 +1,5 @@
 {
-  "generatedAtBj": "2027-01-01 03:13:26",
+  "generatedAtBj": "2027-01-01 13:53:18",
   "todayBj": "2027-01-01",
   "profile": {
     "graduation": "2027届硕士（2027年6月毕业）",
@@ -34,15 +34,15 @@
     ]
   },
   "stats": {
-    "total": 1514,
-    "newToday": 40,
+    "total": 1521,
+    "newToday": 47,
     "tierA": 241,
-    "tierB": 1183,
+    "tierB": 1190,
     "tierC": 90,
     "wuhanCount": 19,
     "internCount": 22,
     "urgentCount": 11,
-    "noCet6HardCount": 1470
+    "noCet6HardCount": 1477
   },
   "sources": [
     {
@@ -77,9 +77,11 @@
     },
     {
       "source": "湖北省人事考试网（考公/事业编）",
-      "status": "ok",
-      "fetched": 6,
-      "errors": []
+      "status": "failed",
+      "fetched": 0,
+      "errors": [
+        "fetch failed"
+      ]
     },
     {
       "source": "中国烟草人才招聘平台（湖北中烟/省局）",
@@ -8308,6 +8310,38 @@
       "isNewToday": true
     },
     {
+      "id": "d24e0f52b75969",
+      "company": "中国建筑第二工程局有限公司华南分公司",
+      "role": "房屋建筑工程管理岗",
+      "tier": "B",
+      "score": 61,
+      "track": "水利/水文地质",
+      "orgType": "省市国企/设计地勘院",
+      "isIntern": false,
+      "city": "广东",
+      "region": "珠三角/华南",
+      "education": "本科及以上",
+      "salary": "面议/详见公告",
+      "major": "机械制造及其自动化,机械工程,土木水利,工程力学,工程力学,土木类,工程管理,土木工程",
+      "publishDate": "2027-01-01",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/GDGyJWJSi2GoqNzfgDatgB/detail.html",
+      "reasons": [
+        "专业命中：水利、土木水利"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：大连理工大学；专业要求：机械制造及其自动化,机械工程,土木水利,工程力学,工程力学,土木类,工程管理,土木工程；招聘人数：5",
+      "announcementOnly": false,
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "isNewToday": true
+    },
+    {
       "id": "43fe48fbc81cf8",
       "company": "广东广业云硫矿业有限公司",
       "role": "机械技术管理",
@@ -8568,6 +8602,70 @@
       "isNewToday": true
     },
     {
+      "id": "2e5417aa5e8fea",
+      "company": "中国建筑第二工程局有限公司华南分公司",
+      "role": "能源、水利及机电工程管理岗",
+      "tier": "B",
+      "score": 58,
+      "track": "水利/水文地质",
+      "orgType": "省市国企/设计地勘院",
+      "isIntern": false,
+      "city": "福建",
+      "region": "沿海/东北",
+      "education": "本科及以上",
+      "salary": "面议/详见公告",
+      "major": "电气工程(研究生）,电气工程及其自动化,能源与动力工程（叶轮机械及工程）,水利工程,土木水利",
+      "publishDate": "2027-01-01",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/XFPBAWXjKScnUyLeuwa6Ns/detail.html",
+      "reasons": [
+        "专业命中：水利、土木水利"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：大连理工大学；专业要求：电气工程(研究生）,电气工程及其自动化,能源与动力工程（叶轮机械及工程）,水利工程,土木水利；招聘人数：5",
+      "announcementOnly": false,
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "isNewToday": true
+    },
+    {
+      "id": "74c79d6e8ffada",
+      "company": "中国建筑第二工程局有限公司华南分公司",
+      "role": "基础设施工程管理岗（管培生）",
+      "tier": "B",
+      "score": 58,
+      "track": "水利/水文地质",
+      "orgType": "省市国企/设计地勘院",
+      "isIntern": false,
+      "city": "福建",
+      "region": "沿海/东北",
+      "education": "本科及以上",
+      "salary": "面议/详见公告",
+      "major": "土木水利,道路与铁道工程,市政工程,水利工程,水利水电工程",
+      "publishDate": "2027-01-01",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/LFRDN5fF2BYzpNuLT9HxMj/detail.html",
+      "reasons": [
+        "专业命中：水利、土木水利"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：大连理工大学；专业要求：土木水利,道路与铁道工程,市政工程,水利工程,水利水电工程；招聘人数：3",
+      "announcementOnly": false,
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "isNewToday": true
+    },
+    {
       "id": "01e7fc764c9e6d",
       "company": "山东吉利新能源商用车有限公司",
       "role": "汽车制造",
@@ -8658,6 +8756,70 @@
       ],
       "risks": [],
       "summary": "高校就业来源：湖南省教育厅；专业要求：机械设计制造及其自动化；招聘人数：20",
+      "announcementOnly": false,
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "isNewToday": true
+    },
+    {
+      "id": "516abd20b3be7d",
+      "company": "辽宁宏图创展测绘勘察有限公司",
+      "role": "BIM工程师",
+      "tier": "B",
+      "score": 56,
+      "track": "矿山/地勘/地灾",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "辽宁",
+      "region": "沿海/东北",
+      "education": "本科及以上",
+      "salary": "3-8K/月",
+      "major": "详见公告",
+      "publishDate": "2027-01-01",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/AP49ipipSxcBWF4WKBqjQc/detail.html",
+      "reasons": [
+        "专业命中：勘察"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：石家庄工商职业学院；专业要求：详见官网；招聘人数：2",
+      "announcementOnly": false,
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "isNewToday": true
+    },
+    {
+      "id": "44ec97e7ea468c",
+      "company": "辽宁宏图创展测绘勘察有限公司",
+      "role": "文案编辑",
+      "tier": "B",
+      "score": 56,
+      "track": "矿山/地勘/地灾",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "辽宁",
+      "region": "沿海/东北",
+      "education": "本科及以上",
+      "salary": "3-5K/月",
+      "major": "详见公告",
+      "publishDate": "2027-01-01",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/SupVEqqCo4GyHubcEuNxA2/detail.html",
+      "reasons": [
+        "专业命中：勘察"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：石家庄工商职业学院；专业要求：详见官网；招聘人数：1",
       "announcementOnly": false,
       "firstSeen": "2027-01-01",
       "lastSeen": "2027-01-01",
@@ -8916,6 +9078,70 @@
       ],
       "risks": [],
       "summary": "高校就业来源：智联招聘；专业要求：采矿工程,智能采矿工程,矿物资源工程,矿物加工工程；招聘人数：1",
+      "announcementOnly": false,
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "isNewToday": true
+    },
+    {
+      "id": "37a9175644bace",
+      "company": "辽宁宏图创展测绘勘察有限公司",
+      "role": "大数据编辑人员",
+      "tier": "B",
+      "score": 52,
+      "track": "矿山/地勘/地灾",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "辽宁",
+      "region": "沿海/东北",
+      "education": "专科及以上",
+      "salary": "2-5K/月",
+      "major": "详见公告",
+      "publishDate": "2027-01-01",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/KvoUpLidFtb9tTFH9YT6AH/detail.html",
+      "reasons": [
+        "专业命中：勘察"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：石家庄工商职业学院；专业要求：详见官网；招聘人数：5",
+      "announcementOnly": false,
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "isNewToday": true
+    },
+    {
+      "id": "40458310ef7665",
+      "company": "辽宁宏图创展测绘勘察有限公司",
+      "role": "三维建模工程师",
+      "tier": "B",
+      "score": 52,
+      "track": "矿山/地勘/地灾",
+      "orgType": "科技企业/民企/咨询",
+      "isIntern": false,
+      "city": "辽宁",
+      "region": "沿海/东北",
+      "education": "专科及以上",
+      "salary": "2-5K/月",
+      "major": "详见公告",
+      "publishDate": "2027-01-01",
+      "deadline": "",
+      "daysLeft": null,
+      "englishRisk": "none",
+      "travelRisk": "low",
+      "source": "国家24365大学生就业平台",
+      "sourceKey": "ncss",
+      "url": "https://www.ncss.cn/student/jobs/LDMjSESLoEmT4UwaxSRJHZ/detail.html",
+      "reasons": [
+        "专业命中：勘察"
+      ],
+      "risks": [],
+      "summary": "高校就业来源：石家庄工商职业学院；专业要求：详见官网；招聘人数：2",
       "announcementOnly": false,
       "firstSeen": "2027-01-01",
       "lastSeen": "2027-01-01",
@@ -26220,21 +26446,21 @@
       "city": "辽宁",
       "region": "沿海/东北",
       "education": "本科及以上",
-      "salary": "4-6K/月",
+      "salary": "4-8K/月",
       "major": "详见公告",
-      "publishDate": "2026-12-31",
+      "publishDate": "2027-01-01",
       "deadline": "",
       "daysLeft": null,
       "englishRisk": "none",
       "travelRisk": "low",
       "source": "国家24365大学生就业平台",
       "sourceKey": "ncss",
-      "url": "https://www.ncss.cn/student/jobs/3s4QrNvg7whTJ9xBNY9VML/detail.html",
+      "url": "https://www.ncss.cn/student/jobs/LhvHk8NudxsXGyiZBSZ8hT/detail.html",
       "reasons": [
         "专业命中：勘察"
       ],
       "risks": [],
-      "summary": "高校就业来源：哈尔滨远东理工学院；专业要求：详见官网；招聘人数：10",
+      "summary": "高校就业来源：石家庄工商职业学院；专业要求：详见官网；招聘人数：2",
       "announcementOnly": false,
       "firstSeen": "2026-12-25",
       "lastSeen": "2027-01-01",
@@ -49433,6 +49659,68 @@
   ],
   "runLogs": [
     {
+      "runAtBj": "2027-01-01 13:53:18",
+      "durationSec": 38,
+      "rawFetched": 946,
+      "total": 1521,
+      "newToday": 47,
+      "tierA": 241,
+      "tierB": 1190,
+      "tierC": 90,
+      "wuhanCount": 19,
+      "internCount": 22,
+      "urgentCount": 11,
+      "noCet6HardCount": 1477,
+      "sources": [
+        {
+          "source": "国聘网（校招API×2页）",
+          "status": "ok",
+          "fetched": 538,
+          "errors": []
+        },
+        {
+          "source": "国家大学生就业服务平台（24365）",
+          "status": "ok",
+          "fetched": 336,
+          "errors": []
+        },
+        {
+          "source": "云就业全国高校联盟（岗位+简章）",
+          "status": "ok",
+          "fetched": 51,
+          "errors": []
+        },
+        {
+          "source": "水利部人事招聘考试平台",
+          "status": "ok",
+          "fetched": 0,
+          "errors": []
+        },
+        {
+          "source": "国务院国资委央企招聘栏",
+          "status": "ok",
+          "fetched": 21,
+          "errors": []
+        },
+        {
+          "source": "湖北省人事考试网（考公/事业编）",
+          "status": "failed",
+          "fetched": 0,
+          "errors": [
+            "fetch failed"
+          ]
+        },
+        {
+          "source": "中国烟草人才招聘平台（湖北中烟/省局）",
+          "status": "failed",
+          "fetched": 0,
+          "errors": [
+            "The operation was aborted due to timeout"
+          ]
+        }
+      ]
+    },
+    {
       "runAtBj": "2027-01-01 03:13:26",
       "durationSec": 38.3,
       "rawFetched": 946,
@@ -51174,66 +51462,6 @@
           "source": "云就业全国高校联盟（岗位+简章）",
           "status": "ok",
           "fetched": 72,
-          "errors": []
-        },
-        {
-          "source": "水利部人事招聘考试平台",
-          "status": "ok",
-          "fetched": 0,
-          "errors": []
-        },
-        {
-          "source": "国务院国资委央企招聘栏",
-          "status": "ok",
-          "fetched": 23,
-          "errors": []
-        },
-        {
-          "source": "湖北省人事考试网（考公/事业编）",
-          "status": "ok",
-          "fetched": 6,
-          "errors": []
-        },
-        {
-          "source": "中国烟草人才招聘平台（湖北中烟/省局）",
-          "status": "failed",
-          "fetched": 0,
-          "errors": [
-            "The operation was aborted due to timeout"
-          ]
-        }
-      ]
-    },
-    {
-      "runAtBj": "2026-12-19 15:59:01",
-      "durationSec": 39.6,
-      "rawFetched": 1038,
-      "total": 940,
-      "newToday": 120,
-      "tierA": 214,
-      "tierB": 644,
-      "tierC": 82,
-      "wuhanCount": 19,
-      "internCount": 7,
-      "urgentCount": 4,
-      "noCet6HardCount": 899,
-      "sources": [
-        {
-          "source": "国聘网（校招API×2页）",
-          "status": "ok",
-          "fetched": 579,
-          "errors": []
-        },
-        {
-          "source": "国家大学生就业服务平台（24365）",
-          "status": "ok",
-          "fetched": 363,
-          "errors": []
-        },
-        {
-          "source": "云就业全国高校联盟（岗位+简章）",
-          "status": "ok",
-          "fetched": 73,
           "errors": []
         },
         {
